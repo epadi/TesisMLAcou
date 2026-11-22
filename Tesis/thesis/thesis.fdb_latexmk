@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex thesis"] 1795056331.98998 "thesis.aux" "thesis.bbl" "thesis" 1795060024.37199 0
+["bibtex thesis"] 1795061088.56344 "thesis.aux" "thesis.bbl" "thesis" 1795061146.56056 0
   "./mendeley.bib" 1793577798 27115 ce46a1466c0f3a6236070a9dea4611eb ""
   "C:/Users/Esteban/AppData/Local/Programs/MiKTeX/bibtex/bst/natbib/plainnat.bst" 1284455456 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "thesis.aux" 1795060022 45810 9896424cd5a1036008306b372ce26388 "pdflatex"
+  "thesis.aux" 1795061145 45810 9896424cd5a1036008306b372ce26388 "pdflatex"
   (generated)
   "thesis.bbl"
   "thesis.blg"
   (rewritten before read)
-["pdflatex"] 1795060013.5183 "c:/Users/Esteban/TesisMLAcou/Tesis/thesis/thesis.tex" "thesis.pdf" "thesis" 1795060024.3729 0
+["pdflatex"] 1795061135.82119 "c:/Users/Esteban/TesisMLAcou/Tesis/thesis/thesis.tex" "thesis.pdf" "thesis" 1795061146.56169 0
   "../images/TECRGB.jpg" 1789519207 93932 a920efb685880843e6eedffc9440b57c ""
   "../images/certificate.pdf" 1789519207 17174 0ac8f3ffd4fb590d03262b10005a1cbf ""
   "../img/4channelSpec.png" 1786832100 345552 6f22b35b399e5c4fb0c7b12b3665de84 ""
@@ -389,23 +389,23 @@
   "body/abstract-text.tex" 1795055143 1064 e66d0c312e5c62580395b5710c96c387 ""
   "body/abstract.tex" 1789519189 316 10e1a274306783d512bcaf75bf32c4fc ""
   "body/appendix.tex" 1794466448 4922 783f4e1fba0c207820e96fb49fc275b1 ""
-  "body/conclusions.tex" 1795060012 2517 c69353765bb872cc051ae53bf582c737 ""
+  "body/conclusions.tex" 1795060427 2488 4619aedb4b61b02e0235a72de1672c46 ""
   "body/design.tex" 1795056319 23340 678f2237be0af38294359f1749afc8ca ""
-  "body/discussion.tex" 1795056949 23295 72f52594ece5a7488cd32b21388dbc7f ""
+  "body/discussion.tex" 1795061143 23300 8d082ea8467d8b1601227d19967f1bd0 ""
   "body/front-page.tex" 1793657054 1087 2f164acadc25f01b24475cd2c5e46c3b ""
   "body/hypothesis-objectives.tex" 1795055481 4489 4a0c80ec14046fa6926b3759ff5756ed ""
   "body/introduction.tex" 1794184221 5794 413b9ac453f26a419ce7c268e9e7f976 ""
-  "body/methodology.tex" 1795055667 17790 55395661f6ed297177f2b07c87543d97 ""
-  "body/results.tex" 1794464024 30129 c34c18621672485f05e5261f26881027 ""
+  "body/methodology.tex" 1795060905 17791 750277e525f83b83297ef03b257a5f79 ""
+  "body/results.tex" 1795060656 30129 0e965a6249857b974f64bb2b7280280e ""
   "body/theoretical-framework.tex" 1794456896 27286 cc01debd0a2057a570395b3a7f963c44 ""
   "c:/Users/Esteban/TesisMLAcou/Tesis/thesis/thesis.tex" 1794180828 4134 638387613fb09beee074f2a588f0319f ""
-  "thesis.aux" 1795060022 45810 9896424cd5a1036008306b372ce26388 "pdflatex"
-  "thesis.bbl" 1795056332 19398 a9ec8036fd95f1d2ad1c35260bd04207 "bibtex thesis"
-  "thesis.lof" 1795060022 8529 7173f28b920fb28b659b30c6a0490e9c "pdflatex"
-  "thesis.lot" 1795060022 4534 ea68c4c82219674a12cac3422ec7ad32 "pdflatex"
-  "thesis.out" 1795060022 14368 76458d5c822c1010cd71a27ea805ecd3 "pdflatex"
+  "thesis.aux" 1795061145 45810 9896424cd5a1036008306b372ce26388 "pdflatex"
+  "thesis.bbl" 1795061088 19398 a9ec8036fd95f1d2ad1c35260bd04207 "bibtex thesis"
+  "thesis.lof" 1795061145 8529 7173f28b920fb28b659b30c6a0490e9c "pdflatex"
+  "thesis.lot" 1795061145 4534 ea68c4c82219674a12cac3422ec7ad32 "pdflatex"
+  "thesis.out" 1795061145 14368 76458d5c822c1010cd71a27ea805ecd3 "pdflatex"
   "thesis.tex" 1794180828 4134 638387613fb09beee074f2a588f0319f ""
-  "thesis.toc" 1795060022 7219 d71cd94fe743220b8db93e6f59679413 "pdflatex"
+  "thesis.toc" 1795061145 7219 d71cd94fe743220b8db93e6f59679413 "pdflatex"
   (generated)
   "thesis.aux"
   "thesis.lof"

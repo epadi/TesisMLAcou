@@ -91,7 +91,7 @@
 
 %\beamerdefaultoverlayspecification{<+->}
 \setbeamertemplate{page number in head/foot}{}
-\setbeamercolor{itemize/enumerate body}{fg=gray}
+\setbeamercolor{itemize/enumerate body}{fg=darkgray}
 \setbeamertemplate{navigation symbols}{}
 
 
@@ -106,14 +106,14 @@
         \centering
         \vspace*{0.6cm}
         \begin{figure}
-        \includegraphics[width=5.5cm, height=5.5cm]{Picture-5_Lore-Thaler-min-1024x526.jpg}
-        \caption{\scriptsize Imagen de resonancia magnética de la actividad cerebral durante la ecolocalización humana \cite{humecho}.}
+        \includegraphics[width=5.5cm, height=5.5cm]{verconecolocalizacion.png}
+        \caption{\scriptsize Ilustración que representa la ecolocalización humana mediante la metáfora ``ver con el sonido'' \cite{makin_echolocation}.}
         \end{figure}
 
     \end{column}
     \begin{column}{0.50\textwidth}
     \vspace*{3cm}
-    \textcolor{gray}{``La ecolocalización \textbf{no es un talento innato} de las personas con discapacidad visual. Las personas videntes pueden \textbf{aprender} sus fundamentos y estimar el tamaño y la distancia de los objetos \cite{norman2021human}.''}
+    \textcolor{gray}{La ecolocalización humana \textbf{no es un talento innato} de las personas con discapacidad visual. Las personas videntes pueden \textbf{aprender} sus fundamentos y estimar el tamaño y la distancia de los objetos \cite{norman2021human}.}
     \end{column}
 \end{columns}
 
@@ -124,12 +124,12 @@
 \begin{frame}
 \frametitle{Índice}
 \begingroup
-\addtobeamertemplate{section in toc}{}{\vspace{\baselineskip}}
+\addtobeamertemplate{section in toc}{}{\vspace{0.1cm}}
 \begin{columns}[T,onlytextwidth]
     \column{0.5\textwidth}
-    \tableofcontents[sections={1-4}]
+    \tableofcontents[sections={1-4},hideallsubsections]
     \column{0.5\textwidth}
-    \tableofcontents[sections={5-8}]
+    \tableofcontents[sections={5-8},hideallsubsections]
 \end{columns}
 \endgroup
 \end{frame}
@@ -328,12 +328,56 @@ Características comunes de los trabajos relacionados:
 
 
 
+
 \section{Metodología}
 
 \begin{frame}{}
 \begin{tikzpicture}[remember picture,overlay]
     \node at (current page.center) {\Huge Metodología};
 \end{tikzpicture}
+\end{frame}
+
+
+
+\begin{frame}{Caja de medición}
+
+ \begin{figure}
+        \includegraphics[width=12cm, height=5.5cm]{Measuretogether.png}
+        \caption{Caja de medición: (a) esquema conceptual de la caja para mediciones acústicas y (b) implementación real para la adquisición de datos.}
+\end{figure}
+
+\end{frame}
+
+
+\begin{frame}{Construcción del conjunto de datos}
+    \vspace*{-1cm}
+    \begin{minipage}{0.5\textwidth}
+        \small
+        \begin{itemize}%[<+-|alert@+>]
+        \setlength{\itemsep}{0.8em}
+        \item El conjunto de datos se recopiló en 26 sesiones, con 30 ubicaciones distintas del cubo en Z y 9 orientaciones.
+        \item Una muestra corresponde a una grabación de cuatro canales para una ubicación y orientación específicas del cubo.
+        \item Se obtuvieron 7020 muestras cada una con sus respectivas etiquetas de posición y orientación.
+        \item En total se hicieron 28080 grabaciones.
+        \end{itemize}
+    \end{minipage}
+    \begin{minipage}{0.45\textwidth}
+        %\uncover<3->{
+            \vspace*{0cm}
+        \begin{figure}
+        \includegraphics[width=7cm, height=7cm]{allpoints.png}
+        \caption{\scriptsize Posiciones del cubo para cada grabación del conjunto de datos.}
+        \end{figure}
+    \end{minipage}
+\end{frame}
+
+\begin{frame}{Procesamiento de los datos}
+
+\begin{figure}
+        \includegraphics[width=12cm, height=5cm]{AcousticPipeline.jpeg}
+        \caption{Diagrama con las etapas de procesamiento de datos de los estimadores.}
+\end{figure}
+
 \end{frame}
 
 \begin{frame}{Metodología y análisis de los datos}
@@ -364,8 +408,7 @@ Características comunes de los trabajos relacionados:
 
 \end{frame}
 
-
-\section{Diseño}  
+\section{Diseño}
 
 \begin{frame}{}
 \begin{tikzpicture}[remember picture,overlay]
@@ -374,68 +417,80 @@ Características comunes de los trabajos relacionados:
 \end{frame}
 
 
-\begin{frame}{Procesamiento de los datos}
+\subsection{Spectrogramas}
 
-\begin{figure}
-        \includegraphics[width=12cm, height=5cm]{AcousticPipeline.jpeg}
-        \caption{Diagrama con las etapas de procesamiento de datos de los estimadores.}
-\end{figure}
+\begin{frame}{Transformación del audio}
 
-\end{frame}
-
-
-
-\begin{frame}{Caja de medición}
-
- \begin{figure}
-        \includegraphics[width=12cm, height=5.5cm]{Measuretogether.png}
-        \caption{Caja de medición: (a) esquema conceptual de la caja para mediciones acústicas y (b) implementación real para la adquisición de datos.}
-\end{figure}
-
-\end{frame}
-
-
-\begin{frame}{Construcción del conjunto de datos}
-    \vspace*{-1cm}
-    \begin{minipage}{0.5\textwidth}
-        
-        \begin{itemize}%[<+-|alert@+>]
-        \item El conjunto de datos se recopiló en 26 sesiones, con 30 ubicaciones distintas del cubo en Z y 9 orientaciones.
-        \item En total se obtuvieron 7020 muestras de cuatro canales, para un total de 28080 grabaciones.
+\begin{columns}[T,onlytextwidth]
+    \begin{column}{0.60\textwidth}
+        \vspace*{-0.3cm}
+        \scriptsize
+        \begin{itemize}
+            \item Tres pasos para trasformacion: 
+            \begin{itemize}
+                \scriptsize
+                \item Conversión a espectrogramas Mel.
+                \item Compresión logarítmica.
+                \item Normalizacion min-max.
+            \end{itemize}
+            \item CNN la matriz resultante se trasforma en imágenes.
+            \item ESN procesa directmente la matriz como una sequencia de columnas.
         \end{itemize}
-    \end{minipage}
-    \begin{minipage}{0.45\textwidth}
-        %\uncover<3->{
-            \vspace*{-0.5cm}
-        \begin{figure}
-        \includegraphics[width=7cm, height=7cm]{allpoints.png}
-        \caption{Posiciones del cubo para cada grabación del conjunto de datos.}
+
+         \begin{figure}
+        \includegraphics[width=5cm, height=3cm]{4channelSpec.png}
+        \caption{\scriptsize Espectrogramas Log-Mel de una muestra.}
         \end{figure}
-    \end{minipage}
+
+    \end{column}
+    \begin{column}{0.40\textwidth}
+             \vspace*{-1.5cm}
+
+        \begin{figure}
+            \centering
+            \includegraphics[width=4cm,height=6.8cm]{TransAudio2Spec.jpg}
+            \caption{\scriptsize Procedimiento de transformación de audio a spectrogramas log-Mel.}
+        \end{figure}
+    \end{column}
+\end{columns}
+
+
 \end{frame}
+
+
+
+\subsection{Arquitectura de los estimadores}
 
 \begin{frame}{Arquitectura CNN}
 
     \vspace*{-0.6cm}
 
-    \begin{minipage}{0.5\textwidth}
-        \small
+
+
+
+    \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.45\textwidth}
+           \small
         \begin{itemize}%[<+-|alert@+>]
-            \item Espectrogramas Log-Mel como entrada para la CNN.
-            \item Arquitectura ResNet-18 con 11 millones de parámetros.
-            \item La entrada es una pila de 4 imágenes RGB.
-            \item Normalización min-máx y arcoseno.
-            \item Única salida de regresión logística.
+            \item Arquitectura ResNet-18: balance entre desempeño y complejidad.
+            \item Pequeño: 11 millones de parámetros.
+            \item Se cambió la entrada para aceptar un tensor de 16 canales.
+            \item se emplea una única salida de regresión logística.
+            \item Se normalizó las etiquetas con normalización min-máx y arcoseno.
   
         \end{itemize}
-    \end{minipage}
-    \begin{minipage}{0.45\textwidth}
-        %\uncover<3->{
+  
+
+    \end{column}
+    \begin{column}{0.55\textwidth}
+
         \begin{figure}
-        \includegraphics[width=6cm, height=4cm]{4channelSpec.png}
-        \caption{\scriptsize Espectrogramas Log-Mel de la sesión 1, en la ubicación X=22.8 cm, Y=-0.94 cm, Z=-9.43 cm y con una orientación de 50 grados.}
+        \includegraphics[width=7cm, height=5cm]{arsinnorm.jpg}
+        \caption{\scriptsize Normalización min-máx y arcoseno de las etiquetas.}
         \end{figure}
-    \end{minipage}
+    \end{column}
+\end{columns}
+
 
 
 \end{frame}
@@ -458,7 +513,7 @@ Características comunes de los trabajos relacionados:
                 \item Cabeza 1: estima coordenadas positivas.
                 \item Cabeza 2: estima coordenadas negativas.
                 \item Cabeza 3: determina el signo.
-                \item Cabeza 4: estima todas las coordenadas con baja exactitud.
+                \item Cabeza 4: estima rango completo, con menor precisión.
             \end{itemize}
             \item Se emplea lógica de selección de salida.
             \item Total de 360 mil parámetros, aproximadamente el 3\% de los parámetros de la CNN.
@@ -500,6 +555,8 @@ Características comunes de los trabajos relacionados:
 
 \end{frame}
 
+\subsection{\textit{Beamforming}}
+
 \begin{frame}{\textit{Beamforming}}
 
 \vspace*{-0.6cm}
@@ -511,21 +568,23 @@ Características comunes de los trabajos relacionados:
         \vspace*{1cm}
         \begin{itemize}
             \item Análisis geométrico de la trayectoria del sonido desde el altavoz hasta los micrófonos.
-            \item Diferencia de tiempo de llegada entre los micrófonos de 1.34 ms.
-            \item Cuatro pares diferenciales de audio obtenidos como resultado.
+            \item Se calculó la diferencia de distancia \(\delta t\) de recorrido del sonido entre los micrófonos.
+            \item Con una velocidad del sonido de 343 m/s, se despeja el tiempo de llegada \(\Delta t\)=1.34 ms.
+            \item Se realiza beamforming de retraso y sumatoria.
+ 
         
         \end{itemize}
 
     \end{column}
     \begin{column}{0.50\textwidth}
         \begin{figure}
+            \vspace*{-0.5cm}
             \centering
             \includegraphics[width=6cm,height=6cm,keepaspectratio]{Beamforming.jpg}
             \caption{\scriptsize Disposición geométrica de la caja de medición que ilustra la trayectoria acústica desde el altavoz ubicado en E hasta los micrófonos situados en G y H.}
         \end{figure}
     \end{column}
 \end{columns}
-
 
 \end{frame}
 
@@ -538,97 +597,55 @@ Características comunes de los trabajos relacionados:
 \end{tikzpicture}
 \end{frame}
 
-\begin{frame}{CNN como clasificador}
+\subsection{Ubicación de un objeto}
+\begin{frame}{Clasificar muestras por ubicación}
 
 \begin{columns}[T,onlytextwidth]
     \begin{column}{0.50\textwidth}
         \small
-        \centering
-        \vspace*{-0.6cm}
         \begin{itemize}
-            \item Ubicación: exactitud de 98.59\%.
+        \setlength{\itemsep}{0.8em}
+        \item El problema se formula como una tarea de clasificación.
+        \item Se busca identificar a cual de las diferentes sesiones (26 en total) pertenecen las muestras.
+        \item Se utiliza la red neuronal convolucional CNN y ESN para realizar la clasificación.
+        \item Ambas redes logran exactitudes superiores a 98.5\%.
+    
         \end{itemize}
-        \vspace*{-0.2cm}
+     
+
+    \end{column}
+    \begin{column}{0.50\textwidth}
+        \small
+        \centering
+        \vspace*{-1cm}
+
         \begin{figure}
             \centering
-            \includegraphics[width=6cm,height=6cm,keepaspectratio]{clasification_location_cnn.png}
+            \includegraphics[width=7cm,height=7cm,keepaspectratio]{clasification_location_cnn.png}
             \caption{\scriptsize Matriz de confusión para la evaluación de la CNN en la tarea de clasificación de la ubicación acústica.}
         \end{figure}
 
     \end{column}
-    \begin{column}{0.50\textwidth}
-              \small
-              \centering
-        \vspace*{-0.6cm}
-                \begin{itemize}
-            \item Orientación: exactitud de 29.06\%.
-        \end{itemize}
-        \vspace*{-0.2cm}
-        \begin{figure}
-            \centering
-            \includegraphics[width=5.8cm,height=5.8cm,keepaspectratio]{clasification_orientation_cnn.png}
-            \caption{\scriptsize Matriz de confusión para la evaluación de la CNN en la tarea de clasificación de la orientación acústica.}
-        \end{figure}
-
-    \end{column}
 \end{columns}
 \end{frame}
-
-
-
-
-
-\begin{frame}{Análisis de similitud}
-
-\begin{columns}[T,onlytextwidth]
-    \begin{column}{0.40\textwidth}
-
-                     \small
-        \centering
-        \vspace*{0.0cm}
-        \begin{itemize}
-            \item Correlación cruzada para traslación y rotación.
-            \item Traslación: los gráficos muestran una tendencia general a la baja a medida que aumenta la distancia.
-            \item Rotación: los gráficos muestran que la similitud se mantiene relativamente constante ante cambios de orientación.
-            \item La similitud es más sensible a cambios de traslación que a cambios de rotación.
-        \end{itemize}   
-
-
-
-
-
-    \end{column}
-    \begin{column}{0.60\textwidth}
-
-                \small
-        \centering
-        \vspace*{-1.5cm}
-
-   
-        \begin{figure}
-            \centering
-            \includegraphics[width=8.5cm,height=7cm]{reduced_allarround_xcor.png}
-            \caption{\scriptsize Resultados de correlación cruzada para el análisis de similitud de la señal acústica ante cambios de distancia y orientación.}
-        \end{figure}
-
-
-    \end{column}
-\end{columns}
-
-\end{frame}
-
-
 
 %################   CNN    #####################
 
-\begin{frame}{Histogramas: errores de estimación de CNN y ESN}
-
-
-    \small
+\begin{frame}{Estimar la ubicación de las muestras}
+        \vspace*{-0.1cm}
+        \begin{itemize}
+        \footnotesize
+        \item El problema se formula como una tarea de regresión.
+        \item Se busca estimar las coordenadas X, Y y Z de las muestras.
+        \item Se utiliza la red neuronal convolucional CNN y ESN para realizar la estimación.
+        \item Se calculan los errores de estimación.
+    
+        \end{itemize}
+        \vspace*{0.3cm}
 
         \begin{figure}
             \centering
-            \includegraphics[width=15cm,height=15cm,keepaspectratio]{ButterflyHistogram.png}
+            \includegraphics[width=14cm,height=4cm]{ButterflyHistogram.jpg}
             \caption{\scriptsize Histogramas de los errores de estimación de las coordenadas X, Y y Z con CNN y ESN para las cinco particiones.}
         \end{figure}
 
@@ -642,7 +659,7 @@ Características comunes de los trabajos relacionados:
 
 
 
-\begin{frame}{Error absoluto medio y coeficiente de correlación de Pearson para CNN y ESN}
+\begin{frame}{Error Absoluto Medio (MAE) y coeficiente de correlación de Pearson}
 
 
         \vspace*{-0.5cm}
@@ -656,7 +673,7 @@ Características comunes de los trabajos relacionados:
         \begin{figure}
             \centering
             \includegraphics[width=7cm,height=5cm]{MAEs.png}
-            \caption{\scriptsize Error absoluto medio promedio de las cinco particiones para las coordenadas X, Y y Z con CNN y ESN.}
+            \caption{\scriptsize MAE promedio de las cinco particiones para las coordenadas X, Y y Z con CNN y ESN.}
         \end{figure}
 
     \end{column}
@@ -664,14 +681,31 @@ Características comunes de los trabajos relacionados:
 
         \small
         \centering
-        \vspace*{1cm}
+        \vspace*{-0.4cm}
+
+        \begin{table}[htbp]
+\centering
+\caption{\scriptsize Promedio de coeficientes de correlación de Pearson (Media $\pm$ DE) para los modelos CNN y ESN}
+\label{tab:pearson_summary}
+\resizebox{0.75\linewidth}{!}{%
+\begin{tabular}{lccc}
+\hline
+\textbf{Modelo} & \textbf{X} & \textbf{Y} & \textbf{Z} \\
+\hline
+\textbf{CNN} & $0.9976 \pm 0.0007$ & $0.9978 \pm 0.0010$ & $0.9985 \pm 0.0005$ \\
+\textbf{ESN} & $0.9966 \pm 0.0008$ & $0.9962 \pm 0.0007$ & $0.9923 \pm 0.0015$ \\
+\hline
+\end{tabular}
+}
+\end{table}
 
 \scriptsize
 \begin{itemize}
-    \item La CNN presenta valores de MAE más bajos que la ESN para todas las particiones y coordenadas.
-    \item Las estimaciones de X y Y presentan valores de MAE cercanos en ambas redes, mientras que Z muestra una mayor diferencia.
-    \item Los valores de MAE para la ESN tienden a ser aproximadamente el doble de los de la CNN.
+    \item La CNN tiene valores de MAE más bajos que la ESN.
+    \item Las estimaciones de X y Y presentan valores de MAE similares
+    \item La estimación de Z presenta los valores de MAE más altos.
     \item Todos los valores de MAE son inferiores a 2 cm.
+    \item Coeficientes de correlación de Pearson altos cercanos a 1 para ambos modelos.
 \end{itemize}
    
 
@@ -682,26 +716,49 @@ Características comunes de los trabajos relacionados:
 \end{frame}
 
 
-\begin{frame}{Distribución del error para las tres coordenadas: CNN}
-      \vspace{-1.2cm}
+\begin{frame}{Distribución del error en las tres coordenadas}
+
+
+    
+
+
+\begin{columns}[T,onlytextwidth]
+    \begin{column}{0.35\textwidth}
+        \vspace*{1cm}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1em}
+            \item 97\% CNN y 93\% ESN estimaciones dentro del rango $\pm$ 2 cm.
+            \item Error uniformemente distribuido en las tres coordenadas.
+            \item No se identifican zonas problemáticas.
+            \item Comportamiento similar para la estimacion de las coordenadas Y y Z.
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.65\textwidth}
+
+        \small
+        \centering
+        \vspace*{-0.4cm}
+
+   
         \begin{figure}
             \centering
-            \includegraphics[width=15.5cm,height=5.5cm]{Plot3D_errors.png}
-            \caption{\scriptsize Gráficos para las tres coordenadas de los errores de estimación con CNN para las cinco particiones.}
-        \end{figure}
+            \includegraphics[width=10cm,height=5.5cm]{Plot3D_errors.png}
+            \caption{\scriptsize Gráficos ubicacion de las muestras con sus respectivos errores de estimación para X en escala de colores.}
+                \end{figure}
+
+
+   
+
+
+    \end{column}
+\end{columns}
+
 
 \end{frame}
 
 
-\begin{frame}{Distribución del error para las tres coordenadas: ESN}
-      \vspace{-1.2cm}
-        \begin{figure}
-            \centering
-            \includegraphics[width=15.5cm,height=5.5cm]{ESN_Plot3D_errors.png}
-            \caption{\scriptsize Gráficos para las tres coordenadas de los errores de estimación con ESN para las cinco particiones.}
-        \end{figure}
 
-\end{frame}
 
 
 
@@ -718,14 +775,14 @@ Características comunes de los trabajos relacionados:
 
 
 
-\begin{frame}{\textit{Beamforming} CNN y ESN}
+\begin{frame}{Efecto de \textit{beamforming} en CNN y ESN}
 
     \vspace*{-1cm}
 
     \begin{table}[htbp]
 \centering
-\caption{\tiny Error absoluto medio en las coordenadas X, Y y Z para CNN con y sin \textit{beamforming} (media $\pm$ desviación estándar)}
-\label{tab:CNNmae_summary_all_models}
+\caption{\scriptsize Error absoluto medio en las coordenadas X, Y y Z para CNN y ESN con y sin \textit{beamforming} (media $\pm$ desviación estándar)}
+\label{tab:beamforming_mae_summary}
 {\tiny
 \setlength{\tabcolsep}{4pt}
 \scalebox{1.0}{%
@@ -736,24 +793,6 @@ Características comunes de los trabajos relacionados:
 CNN & 0.5529 $\pm$ 0.0384 & \cellcolor{yellow}0.4109 $\pm$ 0.0700 & 0.9036 $\pm$ 0.2862 \\
 Beam CNN & \cellcolor{yellow}0.4789 $\pm$ 0.0478 & 0.4616 $\pm$ 0.0383 & \cellcolor{yellow}0.8577 $\pm$ 0.0683 \\
 \hline
-\end{tabular}
-}
-}
-\end{table}
-
-    \vspace*{-0.5cm}
-
-    \begin{table}[htbp]
-\centering
-\caption{\tiny Error absoluto medio en las coordenadas X, Y y Z para ESN con y sin \textit{beamforming} (media $\pm$ desviación estándar)}
-\label{tab:ESNmae_summary_all_models}
-{\tiny
-\setlength{\tabcolsep}{4pt}
-\scalebox{1.0}{%
-\begin{tabular}{lccc}
-\hline
-\textbf{Modelo} & \textbf{MAE X (cm)} & \textbf{MAE Y (cm)} & \textbf{MAE Z (cm)} \\
-\hline
 ESN & \cellcolor{yellow}0.8282 $\pm$ 0.0687 & \cellcolor{yellow}0.9436 $\pm$ 0.0814 & \cellcolor{yellow}1.6902 $\pm$ 0.1534 \\
 Beam ESN & 1.0799 $\pm$ 0.0880 & 1.2454 $\pm$ 0.2177 & 1.8341 $\pm$ 0.3149 \\
 \hline
@@ -763,11 +802,12 @@ Beam ESN & 1.0799 $\pm$ 0.0880 & 1.2454 $\pm$ 0.2177 & 1.8341 $\pm$ 0.3149 \\
 \end{table}
 \vspace*{0.3cm}
 \scriptsize
-De las tablas se observa:
+De la tabla se observa:
+\vspace*{0.3cm}
 
         \begin{itemize}
-            \item El \textit{beamforming} reduce el MAE para X y Z en la CNN.
-            \item Para la ESN, el \textit{beamforming} incrementa el MAE en todas las coordenadas.
+            \item \textit{Beamforming} reduce el MAE para X y Z en la CNN.
+            \item Para ESN, el \textit{beamforming} incrementa el MAE en todas las coordenadas.
         \end{itemize}
 
 \end{frame}
@@ -805,7 +845,7 @@ De las tablas se observa:
 \scriptsize
         \begin{itemize}
             \item Para las tres coordenadas, el modelo de CNN con \textit{beamforming} tiene una ventaja probabilística.
-            \item La ventaja del modelo CNN con \textit{beamforming} es más evidente en la coordenada X.
+            \item La ventaja del modelo CNN con \textit{beamforming} es más marcada en la coordenada X.
             \item La ESN con y sin \textit{beamforming} tiene probabilidades bajas de ser el mejor modelo.
         \end{itemize}
 
@@ -815,6 +855,104 @@ De las tablas se observa:
 
 \end{frame}
 
+
+\subsection{Orientación de un objeto}
+
+\begin{frame}{Clasificar muestras por orientación}
+
+
+\begin{columns}[T,onlytextwidth]
+    \begin{column}{0.50\textwidth}
+        \small
+        \begin{itemize}
+         
+        \item El problema se formula como una tarea de clasificación.
+        \item Se busca identificar a cual de las diferentes orientaciones (9 en total) pertenecen las muestras.
+        \item No se logran exactitudes superiores a 29.06\%.
+        \item hay tres clases dominantes correspondientes a 10°, 40° y 60°.
+        \item Se investigo el efecto de la ubicacion (por regiones) en la clasificacion de la orientacion: no mejoró la exactitud en ningun caso.
+    
+        \end{itemize}
+     
+
+    \end{column}
+    \begin{column}{0.50\textwidth}
+        \small
+        \centering
+        \vspace*{-1cm}
+
+        \begin{figure}
+            \centering
+            \includegraphics[width=5.8cm,height=5.5cm]{clasification_orientation_cnn.jpg}
+            \caption{\scriptsize Matriz de confusión para la evaluación de la CNN en la tarea de clasificación de la orientación acústica.}
+        \end{figure}
+
+    \end{column}
+\end{columns}
+
+
+\end{frame}
+
+
+
+
+
+\begin{frame}{Análisis de similitud}
+
+\begin{columns}[T,onlytextwidth]
+    \begin{column}{0.40\textwidth}
+
+            
+        \centering
+        \vspace*{0.0cm}
+        \footnotesize
+        \begin{itemize}
+            \item Correlación cruzada como indicador de similitud entre señales acústicas.
+            \item Traslación: El gráfico muestra una tendencia general a la baja en similitud a medida que aumenta la distancia.
+            \item Rotación: El gráficos muestran que la similitud se mantiene relativamente constante ante cambios de orientación.
+            \item Cambio en las señales son mas sensibles a traslación que a rotación.
+        \end{itemize}   
+
+
+
+
+
+    \end{column}
+    \begin{column}{0.60\textwidth}
+
+                \small
+        \centering
+        \vspace*{-1cm}
+
+   
+        \begin{figure}
+            \centering
+            \includegraphics[width=9cm,height=5.5cm]{analisis_de_correlacion.jpg}
+            \caption{\scriptsize Resultados de correlación cruzada para el análisis de similitud de la señal acústica ante cambios de distancia y orientación.}
+        \end{figure}
+
+
+    \end{column}
+\end{columns}
+
+\end{frame}
+
+\subsection{Revisitando la hipótesis}
+\begin{frame}{Revisitando la hipótesis}
+\vspace*{-0.5cm}
+\small
+ \textcolor{blue}{La hipótesis se cumple parcialmente:}
+        \begin{itemize}
+            \item \textit{Beamforming} afecta de manera negativa el desempeno del ESN.
+            \item No se pudo inferir con las redes cambios de siquiera 10 grados en la orientación del cubo.
+            \item Se logro estimar la posición del cubo en las tres coordenadas con un error absoluto medio menor a 2 cm.
+        \end{itemize}
+\vspace*{0.5cm}
+ ``\underline{Una secuencia de procesamiento que emplee \textit{beamforming}} y aprendizaje de máquina mediante \textit{\textbf{ESN}} puede utilizar la información geométrica de la \textit{\textbf{RIH}} contenida en un conjunto de señales acústicas para estimar la posición y la orientación de un cubo de 20 cm de lado dentro de un espacio pequeño, cuyas dimensiones sean cercanas a un metro cúbico. Esto con una resolución de desplazamiento de al menos 5 cm en alguna de sus coordenadas y \underline{cambios de orientación mayores a 10 grados}, con un error absoluto medio de posición menor a 2 cm y de \underline{orientación menor a 6 grados}.''\\
+        \vspace*{0.5cm}
+
+
+\end{frame}
 
 
 
@@ -826,16 +964,6 @@ De las tablas se observa:
     \node at (current page.center) {\Huge Conclusiones y trabajos futuros};
 \end{tikzpicture}
 \end{frame}
-
-\begin{frame}{Revisitando la hipótesis}
-\small
- ``\underline{Una secuencia de procesamiento que emplee \textit{beamforming}} y aprendizaje de máquina mediante \textit{\textbf{ESN}} puede utilizar la información geométrica de la \textit{\textbf{RIH}} contenida en un conjunto de señales acústicas para estimar la posición y la orientación de un cubo de 20 cm de lado dentro de un espacio pequeño, cuyas dimensiones sean cercanas a un metro cúbico. Esto con una resolución de desplazamiento de al menos 5 cm en alguna de sus coordenadas y \underline{cambios de orientación mayores a 10 grados}, con un error absoluto medio de posición menor a 2 cm y de \underline{orientación menor a 6 grados}.''\\
-        \vspace*{0.5cm}
- \textcolor{blue}{La hipótesis se cumple parcialmente.}
-
-\end{frame}
-
-
 
 
 \begin{frame}{Conclusiones}

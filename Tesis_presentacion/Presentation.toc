@@ -4,6 +4,12 @@
 \beamer@sectionintoc {2}{Problema y propuesta de solución}{8}{0}{2}
 \beamer@sectionintoc {3}{Objetivos}{13}{0}{3}
 \beamer@sectionintoc {4}{Metodología}{16}{0}{4}
-\beamer@sectionintoc {5}{Diseño}{18}{0}{5}
-\beamer@sectionintoc {6}{Resultados y análisis}{25}{0}{6}
-\beamer@sectionintoc {7}{Conclusiones y trabajos futuros}{35}{0}{7}
+\beamer@sectionintoc {5}{Diseño}{21}{0}{5}
+\beamer@subsectionintoc {5}{1}{Spectrogramas}{22}{0}{5}
+\beamer@subsectionintoc {5}{2}{Arquitectura de los estimadores}{23}{0}{5}
+\beamer@subsectionintoc {5}{3}{\textit {Beamforming}}{25}{0}{5}
+\beamer@sectionintoc {6}{Resultados y análisis}{26}{0}{6}
+\beamer@subsectionintoc {6}{1}{Ubicación de un objeto}{27}{0}{6}
+\beamer@subsectionintoc {6}{2}{Orientación de un objeto}{34}{0}{6}
+\beamer@subsectionintoc {6}{3}{Revisitando la hipótesis}{36}{0}{6}
+\beamer@sectionintoc {7}{Conclusiones y trabajos futuros}{37}{0}{7}

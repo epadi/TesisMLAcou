@@ -44,81 +44,95 @@
 \headcommand {\beamer@framepages {16}{16}}
 \headcommand {\slideentry {4}{0}{2}{17/17}{}{0}}
 \headcommand {\beamer@framepages {17}{17}}
-\headcommand {\beamer@sectionpages {16}{17}}
-\headcommand {\beamer@subsectionpages {16}{17}}
-\headcommand {\sectionentry {5}{Diseño}{18}{Diseño}{0}}
-\headcommand {\slideentry {5}{0}{1}{18/18}{}{0}}
+\headcommand {\slideentry {4}{0}{3}{18/18}{}{0}}
 \headcommand {\beamer@framepages {18}{18}}
-\headcommand {\slideentry {5}{0}{2}{19/19}{}{0}}
+\headcommand {\slideentry {4}{0}{4}{19/19}{}{0}}
 \headcommand {\beamer@framepages {19}{19}}
-\headcommand {\slideentry {5}{0}{3}{20/20}{}{0}}
+\headcommand {\slideentry {4}{0}{5}{20/20}{}{0}}
 \headcommand {\beamer@framepages {20}{20}}
-\headcommand {\slideentry {5}{0}{4}{21/21}{}{0}}
+\headcommand {\beamer@sectionpages {16}{20}}
+\headcommand {\beamer@subsectionpages {16}{20}}
+\headcommand {\sectionentry {5}{Diseño}{21}{Diseño}{0}}
+\headcommand {\slideentry {5}{0}{1}{21/21}{}{0}}
 \headcommand {\beamer@framepages {21}{21}}
-\headcommand {\slideentry {5}{0}{5}{22/22}{}{0}}
+\headcommand {\beamer@subsectionpages {21}{21}}
+\headcommand {\beamer@subsectionentry {0}{5}{1}{22}{Spectrogramas}}
+\headcommand {\slideentry {5}{1}{1}{22/22}{Spectrogramas}{0}}
 \headcommand {\beamer@framepages {22}{22}}
-\headcommand {\slideentry {5}{0}{6}{23/23}{}{0}}
+\headcommand {\beamer@subsectionpages {22}{22}}
+\headcommand {\beamer@subsectionentry {0}{5}{2}{23}{Arquitectura de los estimadores}}
+\headcommand {\slideentry {5}{2}{1}{23/23}{Arquitectura de los estimadores}{0}}
 \headcommand {\beamer@framepages {23}{23}}
-\headcommand {\slideentry {5}{0}{7}{24/24}{}{0}}
+\headcommand {\slideentry {5}{2}{2}{24/24}{Arquitectura de los estimadores}{0}}
 \headcommand {\beamer@framepages {24}{24}}
-\headcommand {\beamer@sectionpages {18}{24}}
-\headcommand {\beamer@subsectionpages {18}{24}}
-\headcommand {\sectionentry {6}{Resultados y análisis}{25}{Resultados y análisis}{0}}
-\headcommand {\slideentry {6}{0}{1}{25/25}{}{0}}
+\headcommand {\beamer@subsectionpages {23}{24}}
+\headcommand {\beamer@subsectionentry {0}{5}{3}{25}{\textit {Beamforming}}}
+\headcommand {\slideentry {5}{3}{1}{25/25}{\textit {Beamforming}}{0}}
 \headcommand {\beamer@framepages {25}{25}}
-\headcommand {\slideentry {6}{0}{2}{26/26}{}{0}}
+\headcommand {\beamer@sectionpages {21}{25}}
+\headcommand {\beamer@subsectionpages {25}{25}}
+\headcommand {\sectionentry {6}{Resultados y análisis}{26}{Resultados y análisis}{0}}
+\headcommand {\slideentry {6}{0}{1}{26/26}{}{0}}
 \headcommand {\beamer@framepages {26}{26}}
-\headcommand {\slideentry {6}{0}{3}{27/27}{}{0}}
+\headcommand {\beamer@subsectionpages {26}{26}}
+\headcommand {\beamer@subsectionentry {0}{6}{1}{27}{Ubicación de un objeto}}
+\headcommand {\slideentry {6}{1}{1}{27/27}{Ubicación de un objeto}{0}}
 \headcommand {\beamer@framepages {27}{27}}
-\headcommand {\slideentry {6}{0}{4}{28/28}{}{0}}
+\headcommand {\slideentry {6}{1}{2}{28/28}{Ubicación de un objeto}{0}}
 \headcommand {\beamer@framepages {28}{28}}
-\headcommand {\slideentry {6}{0}{5}{29/29}{}{0}}
+\headcommand {\slideentry {6}{1}{3}{29/29}{Ubicación de un objeto}{0}}
 \headcommand {\beamer@framepages {29}{29}}
-\headcommand {\slideentry {6}{0}{6}{30/30}{}{0}}
+\headcommand {\slideentry {6}{1}{4}{30/30}{Ubicación de un objeto}{0}}
 \headcommand {\beamer@framepages {30}{30}}
-\headcommand {\slideentry {6}{0}{7}{31/31}{}{0}}
+\headcommand {\slideentry {6}{1}{5}{31/31}{Ubicación de un objeto}{0}}
 \headcommand {\beamer@framepages {31}{31}}
-\headcommand {\slideentry {6}{0}{8}{32/32}{}{0}}
+\headcommand {\slideentry {6}{1}{6}{32/32}{Ubicación de un objeto}{0}}
 \headcommand {\beamer@framepages {32}{32}}
-\headcommand {\slideentry {6}{0}{9}{33/33}{}{0}}
+\headcommand {\slideentry {6}{1}{7}{33/33}{Ubicación de un objeto}{0}}
 \headcommand {\beamer@framepages {33}{33}}
-\headcommand {\slideentry {6}{0}{10}{34/34}{}{0}}
+\headcommand {\beamer@subsectionpages {27}{33}}
+\headcommand {\beamer@subsectionentry {0}{6}{2}{34}{Orientación de un objeto}}
+\headcommand {\slideentry {6}{2}{1}{34/34}{Orientación de un objeto}{0}}
 \headcommand {\beamer@framepages {34}{34}}
-\headcommand {\beamer@sectionpages {25}{34}}
-\headcommand {\beamer@subsectionpages {25}{34}}
-\headcommand {\sectionentry {7}{Conclusiones y trabajos futuros}{35}{Conclusiones y trabajos futuros}{0}}
-\headcommand {\slideentry {7}{0}{1}{35/35}{}{0}}
+\headcommand {\slideentry {6}{2}{2}{35/35}{Orientación de un objeto}{0}}
 \headcommand {\beamer@framepages {35}{35}}
-\headcommand {\slideentry {7}{0}{2}{36/36}{}{0}}
+\headcommand {\beamer@subsectionpages {34}{35}}
+\headcommand {\beamer@subsectionentry {0}{6}{3}{36}{Revisitando la hipótesis}}
+\headcommand {\slideentry {6}{3}{1}{36/36}{Revisitando la hipótesis}{0}}
 \headcommand {\beamer@framepages {36}{36}}
-\headcommand {\slideentry {7}{0}{3}{37/37}{}{0}}
+\headcommand {\beamer@sectionpages {26}{36}}
+\headcommand {\beamer@subsectionpages {36}{36}}
+\headcommand {\sectionentry {7}{Conclusiones y trabajos futuros}{37}{Conclusiones y trabajos futuros}{0}}
+\headcommand {\slideentry {7}{0}{1}{37/37}{}{0}}
 \headcommand {\beamer@framepages {37}{37}}
-\headcommand {\slideentry {7}{0}{4}{38/38}{}{0}}
+\headcommand {\slideentry {7}{0}{2}{38/38}{}{0}}
 \headcommand {\beamer@framepages {38}{38}}
-\headcommand {\slideentry {7}{0}{5}{39/39}{}{0}}
+\headcommand {\slideentry {7}{0}{3}{39/39}{}{0}}
 \headcommand {\beamer@framepages {39}{39}}
-\headcommand {\slideentry {7}{0}{6}{40/40}{}{0}}
+\headcommand {\slideentry {7}{0}{4}{40/40}{}{0}}
 \headcommand {\beamer@framepages {40}{40}}
-\headcommand {\slideentry {7}{0}{6}{40/41}{}{0}}
-\headcommand {\beamer@framepages {40}{41}}
-\headcommand {\slideentry {7}{0}{6}{40/42}{}{0}}
-\headcommand {\beamer@framepages {40}{42}}
-\headcommand {\slideentry {7}{0}{7}{43/43}{}{0}}
-\headcommand {\beamer@framepages {43}{43}}
-\headcommand {\slideentry {7}{0}{8}{44/44}{}{0}}
+\headcommand {\slideentry {7}{0}{5}{41/41}{}{0}}
+\headcommand {\beamer@framepages {41}{41}}
+\headcommand {\slideentry {7}{0}{5}{41/42}{}{0}}
+\headcommand {\beamer@framepages {41}{42}}
+\headcommand {\slideentry {7}{0}{5}{41/43}{}{0}}
+\headcommand {\beamer@framepages {41}{43}}
+\headcommand {\slideentry {7}{0}{6}{44/44}{}{0}}
 \headcommand {\beamer@framepages {44}{44}}
-\headcommand {\slideentry {7}{0}{9}{45/45}{}{0}}
+\headcommand {\slideentry {7}{0}{7}{45/45}{}{0}}
 \headcommand {\beamer@framepages {45}{45}}
-\headcommand {\slideentry {7}{0}{10}{46/46}{}{0}}
+\headcommand {\slideentry {7}{0}{8}{46/46}{}{0}}
 \headcommand {\beamer@framepages {46}{46}}
-\headcommand {\slideentry {7}{0}{11}{47/47}{}{0}}
+\headcommand {\slideentry {7}{0}{9}{47/47}{}{0}}
 \headcommand {\beamer@framepages {47}{47}}
-\headcommand {\slideentry {7}{0}{12}{48/48}{}{0}}
+\headcommand {\slideentry {7}{0}{10}{48/48}{}{0}}
 \headcommand {\beamer@framepages {48}{48}}
-\headcommand {\slideentry {7}{0}{13}{49/49}{}{0}}
+\headcommand {\slideentry {7}{0}{11}{49/49}{}{0}}
 \headcommand {\beamer@framepages {49}{49}}
-\headcommand {\beamer@partpages {1}{49}}
-\headcommand {\beamer@subsectionpages {35}{49}}
-\headcommand {\beamer@sectionpages {35}{49}}
-\headcommand {\beamer@documentpages {49}}
-\headcommand {\gdef \inserttotalframenumber {49}}
+\headcommand {\slideentry {7}{0}{12}{50/50}{}{0}}
+\headcommand {\beamer@framepages {50}{50}}
+\headcommand {\beamer@partpages {1}{50}}
+\headcommand {\beamer@subsectionpages {37}{50}}
+\headcommand {\beamer@sectionpages {37}{50}}
+\headcommand {\beamer@documentpages {50}}
+\headcommand {\gdef \inserttotalframenumber {50}}

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.8.15)  18 NOV 2026 17:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.8.15)  21 NOV 2026 22:14
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -763,12 +763,6 @@ LaTeX Info: Redefining \% on input line 12.
 
 LaTeX Warning: Label `tab:esn_values' multiply defined.
 
-
-LaTeX Warning: Label `tab:CNNmae_summary_all_models' multiply defined.
-
-
-LaTeX Warning: Label `tab:ESNmae_summary_all_models' multiply defined.
-
 )
 \openout1 = `Presentation.aux'.
 
@@ -921,7 +915,7 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
  (Presentation.nav)
 Package babel Info: Main language set to 'spanish'.
-<Whisk_4529d9a66c.jpg, id=42, 1413.28pt x 770.88pt>
+<Whisk_4529d9a66c.jpg, id=66, 1413.28pt x 770.88pt>
 File: Whisk_4529d9a66c.jpg Graphic file (type jpg)
 <use Whisk_4529d9a66c.jpg>
 Package pdftex.def Info: Whisk_4529d9a66c.jpg  used on input line 90.
@@ -931,7 +925,7 @@ Package pdftex.def Info: Whisk_4529d9a66c.jpg  used on input line 90.
 LaTeX Font Warning: Font shape `T1/cmss/bx/n' in size <15> not available
 (Font)              size <14.4> substituted on input line 90.
 
-<TEC.jpg, id=43, 463.7325pt x 497.60907pt>
+<TEC.jpg, id=67, 463.7325pt x 497.60907pt>
 File: TEC.jpg Graphic file (type jpg)
 <use TEC.jpg>
 Package pdftex.def Info: TEC.jpg  used on input line 90.
@@ -939,14 +933,14 @@ Package pdftex.def Info: TEC.jpg  used on input line 90.
 [1
 
 {C:/Users/Esteban/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./Whisk_4529d9a66c.jpg> <./TEC.jpg>]
-<Picture-5_Lore-Thaler-min-1024x526.jpg, id=79, 386.19281pt x 317.68687pt>
-File: Picture-5_Lore-Thaler-min-1024x526.jpg Graphic file (type jpg)
-<use Picture-5_Lore-Thaler-min-1024x526.jpg>
-Package pdftex.def Info: Picture-5_Lore-Thaler-min-1024x526.jpg  used on input line 120.
-(pdftex.def)             Requested size: 156.48972pt x 156.49684pt.
+<verconecolocalizacion.png, id=103, 670.75594pt x 444.15938pt>
+File: verconecolocalizacion.png Graphic file (type png)
+<use verconecolocalizacion.png>
+Package pdftex.def Info: verconecolocalizacion.png  used on input line 120.
+(pdftex.def)             Requested size: 156.48135pt x 156.48825pt.
  [2
 
- <./Picture-5_Lore-Thaler-min-1024x526.jpg>] (Presentation.toc
+ <./verconecolocalizacion.png>] (Presentation.toc
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 LaTeX Info: Redefining \. on input line 2.
@@ -961,7 +955,7 @@ LaTeX Info: Redefining \% on input line 2.
 ] [4
 
 ]
-<RIR.png, id=130, 632.3625pt x 262.73157pt>
+<RIR.png, id=156, 632.3625pt x 262.73157pt>
 File: RIR.png Graphic file (type png)
 <use RIR.png>
 Package pdftex.def Info: RIR.png  used on input line 162.
@@ -981,7 +975,7 @@ LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on inpu
  (C:\Users\Esteban\AppData\Local\Programs\MiKTeX\tex/latex/sansmathaccent\ot1mathkerncmss.fd
 File: ot1mathkerncmss.fd 2020/01/31 Fontinst v1.933 font definitions for OT1/mathkerncmss.
 )
-<Beamforming.png, id=145, 581.17125pt x 387.69844pt>
+<Beamforming.png, id=170, 581.17125pt x 387.69844pt>
 File: Beamforming.png Graphic file (type png)
 <use Beamforming.png>
 Package pdftex.def Info: Beamforming.png  used on input line 180.
@@ -989,7 +983,7 @@ Package pdftex.def Info: Beamforming.png  used on input line 180.
  [6
 
  <./Beamforming.png>]
-<imgRC1_red.png, id=161, 409.53pt x 233.37187pt>
+<imgRC1_red.png, id=186, 409.53pt x 233.37187pt>
 File: imgRC1_red.png Graphic file (type png)
 <use imgRC1_red.png>
 Package pdftex.def Info: imgRC1_red.png  used on input line 201.
@@ -1005,7 +999,7 @@ Overfull \vbox (8.9092pt too high) detected at line 201
 ] [9
 
 ]
-<semiconductor-manufacturing-facility.jpg, id=195, 903.375pt x 508.14844pt>
+<semiconductor-manufacturing-facility.jpg, id=220, 903.375pt x 508.14844pt>
 File: semiconductor-manufacturing-facility.jpg Graphic file (type jpg)
 <use semiconductor-manufacturing-facility.jpg>
 Package pdftex.def Info: semiconductor-manufacturing-facility.jpg  used on input line 274.
@@ -1024,267 +1018,264 @@ Package pdftex.def Info: semiconductor-manufacturing-facility.jpg  used on input
 
 ] [16
 
-] [17
-
-] [18
-
 ]
-<AcousticPipeline.jpeg, id=289, 331.4784pt x 185.0112pt>
+<Measuretogether.png, id=292, 1055.44313pt x 550.30594pt>
+File: Measuretogether.png Graphic file (type png)
+<use Measuretogether.png>
+Package pdftex.def Info: Measuretogether.png  used on input line 349.
+(pdftex.def)             Requested size: 341.4206pt x 156.48615pt.
+
+Overfull \vbox (7.38995pt too high) detected at line 349
+ []
+
+[17
+
+ <./Measuretogether.png>]
+<allpoints.png, id=303, 633.86812pt x 567.62062pt>
+File: allpoints.png Graphic file (type png)
+<use allpoints.png>
+Package pdftex.def Info: allpoints.png  used on input line 372.
+(pdftex.def)             Requested size: 199.16656pt x 199.17253pt.
+
+Overfull \hbox (4.16309pt too wide) in paragraph at lines 372--372
+ [] 
+ []
+
+
+Overfull \vbox (11.37358pt too high) detected at line 372
+ []
+
+[18
+
+ <./allpoints.png>]
+<AcousticPipeline.jpeg, id=314, 331.4784pt x 185.0112pt>
 File: AcousticPipeline.jpeg Graphic file (type jpg)
 <use AcousticPipeline.jpeg>
-Package pdftex.def Info: AcousticPipeline.jpeg  used on input line 384.
+Package pdftex.def Info: AcousticPipeline.jpeg  used on input line 381.
 (pdftex.def)             Requested size: 341.44171pt x 142.26991pt.
  [19
 
- <./AcousticPipeline.jpeg>]
-<Measuretogether.png, id=300, 1055.44313pt x 550.30594pt>
-File: Measuretogether.png Graphic file (type png)
-<use Measuretogether.png>
-Package pdftex.def Info: Measuretogether.png  used on input line 395.
-(pdftex.def)             Requested size: 341.4206pt x 156.48615pt.
+ <./AcousticPipeline.jpeg>] [20
 
-Overfull \vbox (7.38995pt too high) detected at line 395
- []
+] [21
 
-[20
-
- <./Measuretogether.png>]
-<allpoints.png, id=311, 845.1575pt x 845.1575pt>
-File: allpoints.png Graphic file (type png)
-<use allpoints.png>
-Package pdftex.def Info: allpoints.png  used on input line 415.
-(pdftex.def)             Requested size: 199.16656pt x 199.16656pt.
-
-Overfull \hbox (4.16309pt too wide) in paragraph at lines 415--415
- [] 
- []
-
-
-Overfull \vbox (0.39127pt too high) detected at line 415
- []
-
-[21
-
- <./allpoints.png>]
-<4channelSpec.png, id=322, 481.04718pt x 347.04657pt>
+]
+<4channelSpec.png, id=348, 481.04718pt x 347.04657pt>
 File: 4channelSpec.png Graphic file (type png)
 <use 4channelSpec.png>
-Package pdftex.def Info: 4channelSpec.png  used on input line 441.
-(pdftex.def)             Requested size: 170.71788pt x 113.81082pt.
- [22
+Package pdftex.def Info: 4channelSpec.png  used on input line 458.
+(pdftex.def)             Requested size: 142.26735pt x 85.35811pt.
+<TransAudio2Spec.jpg, id=349, 431.6928pt x 516.7305pt>
+File: TransAudio2Spec.jpg Graphic file (type jpg)
+<use TransAudio2Spec.jpg>
+Package pdftex.def Info: TransAudio2Spec.jpg  used on input line 458.
+(pdftex.def)             Requested size: 113.81178pt x 193.48172pt.
 
- <./4channelSpec.png>]
-<Multi-Head_ESN_Estimator.jpg, id=333, 1564.84625pt x 859.21pt>
+Overfull \vbox (7.18971pt too high) detected at line 458
+ []
+
+[22
+
+ <./4channelSpec.png> <./TransAudio2Spec.jpg>]
+<arsinnorm.jpg, id=362, 628.2672pt x 393.1488pt>
+File: arsinnorm.jpg Graphic file (type jpg)
+<use arsinnorm.jpg>
+Package pdftex.def Info: arsinnorm.jpg  used on input line 496.
+(pdftex.def)             Requested size: 199.16104pt x 142.26534pt.
+ [23
+
+ <./arsinnorm.jpg>]
+<Multi-Head_ESN_Estimator.jpg, id=374, 1564.84625pt x 859.21pt>
 File: Multi-Head_ESN_Estimator.jpg Graphic file (type jpg)
 <use Multi-Head_ESN_Estimator.jpg>
-Package pdftex.def Info: Multi-Head_ESN_Estimator.jpg  used on input line 501.
+Package pdftex.def Info: Multi-Head_ESN_Estimator.jpg  used on input line 556.
 (pdftex.def)             Requested size: 227.60129pt x 113.79889pt.
 
-Overfull \hbox (10.92928pt too wide) in paragraph at lines 501--501
+Overfull \hbox (10.92928pt too wide) in paragraph at lines 556--556
  [] 
  []
 
 
-Overfull \vbox (11.57645pt too high) detected at line 501
- []
-
-[23
-
- <./Multi-Head_ESN_Estimator.jpg>]
-<Beamforming.jpg, id=345, 2152.04pt x 1991.44pt>
-File: Beamforming.jpg Graphic file (type jpg)
-<use Beamforming.jpg>
-Package pdftex.def Info: Beamforming.jpg  used on input line 530.
-(pdftex.def)             Requested size: 170.68903pt x 157.95103pt.
-
-Overfull \vbox (6.76633pt too high) detected at line 530
+Overfull \vbox (11.57645pt too high) detected at line 556
  []
 
 [24
 
- <./Beamforming.jpg>] [25
+ <./Multi-Head_ESN_Estimator.jpg>]
+<Beamforming.jpg, id=388, 2023.56pt x 2093.8225pt>
+File: Beamforming.jpg Graphic file (type jpg)
+<use Beamforming.jpg>
+Package pdftex.def Info: Beamforming.jpg  used on input line 589.
+(pdftex.def)             Requested size: 164.9758pt x 170.70413pt.
 
-]
-<clasification_location_cnn.png, id=364, 812.3148pt x 729.2043pt>
-File: clasification_location_cnn.png Graphic file (type png)
-<use clasification_location_cnn.png>
-Package pdftex.def Info: clasification_location_cnn.png  used on input line 575.
-(pdftex.def)             Requested size: 170.71509pt x 153.24869pt.
-<clasification_orientation_cnn.png, id=365, 679.338pt x 622.9674pt>
-File: clasification_orientation_cnn.png Graphic file (type png)
-<use clasification_orientation_cnn.png>
-Package pdftex.def Info: clasification_orientation_cnn.png  used on input line 575.
-(pdftex.def)             Requested size: 165.02432pt x 151.33081pt.
-
-Overfull \vbox (7.61469pt too high) detected at line 575
+Overfull \vbox (5.29306pt too high) detected at line 589
  []
 
-[26
+[25
 
- <./clasification_location_cnn.png> <./clasification_orientation_cnn.png>]
-<reduced_allarround_xcor.png, id=377, 916.92563pt x 1018.55531pt>
-File: reduced_allarround_xcor.png Graphic file (type png)
-<use reduced_allarround_xcor.png>
-Package pdftex.def Info: reduced_allarround_xcor.png  used on input line 618.
-(pdftex.def)             Requested size: 241.83685pt x 199.16922pt.
+ <./Beamforming.jpg>] [26
 
-Overfull \vbox (12.87721pt too high) detected at line 618
+]
+<clasification_location_cnn.png, id=412, 826.7688pt x 726.3135pt>
+File: clasification_location_cnn.png Graphic file (type png)
+<use clasification_location_cnn.png>
+Package pdftex.def Info: clasification_location_cnn.png  used on input line 630.
+(pdftex.def)             Requested size: 199.16026pt x 174.9616pt.
+
+Overfull \vbox (2.89597pt too high) detected at line 630
  []
 
 [27
 
- <./reduced_allarround_xcor.png>]
-<ButterflyHistogram.png, id=388, 1582.713pt x 477.7047pt>
-File: ButterflyHistogram.png Graphic file (type png)
-<use ButterflyHistogram.png>
-Package pdftex.def Info: ButterflyHistogram.png  used on input line 640.
-(pdftex.def)             Requested size: 426.78278pt x 128.81433pt.
- [28
+ <./clasification_location_cnn.png>]
+<ButterflyHistogram.jpg, id=425, 2625.81pt x 857.45343pt>
+File: ButterflyHistogram.jpg Graphic file (type jpg)
+<use ButterflyHistogram.jpg>
+Package pdftex.def Info: ButterflyHistogram.jpg  used on input line 657.
+(pdftex.def)             Requested size: 398.3019pt x 113.80174pt.
 
- <./ButterflyHistogram.png>]
-<MAEs.png, id=399, 733.5405pt x 478.4274pt>
-File: MAEs.png Graphic file (type png)
-<use MAEs.png>
-Package pdftex.def Info: MAEs.png  used on input line 682.
-(pdftex.def)             Requested size: 199.16667pt x 142.25908pt.
-
-Overfull \vbox (2.41983pt too high) detected at line 682
+Overfull \vbox (12.146pt too high) detected at line 657
  []
 
-[29
+[28
+
+ <./ButterflyHistogram.jpg>]
+<MAEs.png, id=437, 714.7503pt x 396.0396pt>
+File: MAEs.png Graphic file (type png)
+<use MAEs.png>
+Package pdftex.def Info: MAEs.png  used on input line 716.
+(pdftex.def)             Requested size: 199.16898pt x 142.26595pt.
+ [29
 
  <./MAEs.png>]
-<Plot3D_errors.png, id=410, 1654.68187pt x 545.78906pt>
+<Plot3D_errors.png, id=452, 1094.58937pt x 546.54187pt>
 File: Plot3D_errors.png Graphic file (type png)
 <use Plot3D_errors.png>
-Package pdftex.def Info: Plot3D_errors.png  used on input line 693.
-(pdftex.def)             Requested size: 441.01344pt x 156.48424pt.
+Package pdftex.def Info: Plot3D_errors.png  used on input line 758.
+(pdftex.def)             Requested size: 284.51971pt x 156.49158pt.
 
-Overfull \hbox (7.66942pt too wide) in paragraph at lines 693--693
+Overfull \hbox (2.84875pt too wide) in paragraph at lines 758--758
  [] 
+ []
+
+
+Overfull \vbox (2.49777pt too high) detected at line 758
  []
 
 [30
 
  <./Plot3D_errors.png>]
-<ESN_Plot3D_errors.png, id=421, 1682.53593pt x 562.35094pt>
-File: ESN_Plot3D_errors.png Graphic file (type png)
-<use ESN_Plot3D_errors.png>
-Package pdftex.def Info: ESN_Plot3D_errors.png  used on input line 704.
-(pdftex.def)             Requested size: 441.01764pt x 156.48755pt.
+<abserror_x_y_z_marcado.png, id=465, 1897.84032pt x 896.59969pt>
+File: abserror_x_y_z_marcado.png Graphic file (type png)
+<use abserror_x_y_z_marcado.png>
+Package pdftex.def Info: abserror_x_y_z_marcado.png  used on input line 774.
+(pdftex.def)             Requested size: 398.32657pt x 188.18204pt.
 
-Overfull \hbox (7.67361pt too wide) in paragraph at lines 704--704
- [] 
+Overfull \vbox (14.95491pt too high) detected at line 774
  []
 
 [31
 
- <./ESN_Plot3D_errors.png>]
-<abserror_x_y_z_marcado.png, id=433, 1897.84032pt x 896.59969pt>
-File: abserror_x_y_z_marcado.png Graphic file (type png)
-<use abserror_x_y_z_marcado.png>
-Package pdftex.def Info: abserror_x_y_z_marcado.png  used on input line 717.
-(pdftex.def)             Requested size: 398.32657pt x 188.18204pt.
-
-Overfull \vbox (14.95491pt too high) detected at line 717
- []
-
-[32
-
- <./abserror_x_y_z_marcado.png>] [33
+ <./abserror_x_y_z_marcado.png>] [32
 
 ]
-<graficobarrasComparacionmodelos.png, id=458, 714.7503pt x 426.393pt>
+<graficobarrasComparacionmodelos.png, id=493, 714.7503pt x 426.393pt>
 File: graficobarrasComparacionmodelos.png Graphic file (type png)
 <use graficobarrasComparacionmodelos.png>
-Package pdftex.def Info: graficobarrasComparacionmodelos.png  used on input line 816.
+Package pdftex.def Info: graficobarrasComparacionmodelos.png  used on input line 856.
 (pdftex.def)             Requested size: 199.16898pt x 142.2586pt.
+ [33
+
+ <./graficobarrasComparacionmodelos.png>]
+<clasification_orientation_cnn.jpg, id=506, 2055.68pt x 2055.68pt>
+File: clasification_orientation_cnn.jpg Graphic file (type jpg)
+<use clasification_orientation_cnn.jpg>
+Package pdftex.def Info: clasification_orientation_cnn.jpg  used on input line 894.
+(pdftex.def)             Requested size: 165.02237pt x 156.45914pt.
  [34
 
- <./graficobarrasComparacionmodelos.png>] [35
+ <./clasification_orientation_cnn.jpg>]
+<analisis_de_correlacion.jpg, id=519, 608.9952pt x 367.3725pt>
+File: analisis_de_correlacion.jpg Graphic file (type jpg)
+<use analisis_de_correlacion.jpg>
+Package pdftex.def Info: analisis_de_correlacion.jpg  used on input line 938.
+(pdftex.def)             Requested size: 256.08289pt x 156.4928pt.
+ [35
 
-] [36
+ <./analisis_de_correlacion.jpg>] [36
 
 ] [37
 
 ] [38
 
+] [39
+
 ]
-<gracias.jpg, id=506, 314.67563pt x 219.06844pt>
+<gracias.jpg, id=569, 314.67563pt x 219.06844pt>
 File: gracias.jpg Graphic file (type jpg)
 <use gracias.jpg>
-Package pdftex.def Info: gracias.jpg  used on input line 891.
+Package pdftex.def Info: gracias.jpg  used on input line 1019.
 (pdftex.def)             Requested size: 170.71455pt x 142.26576pt.
- [39
+ [40
 
- <./gracias.jpg>] (Presentation.bbl) [40
+ <./gracias.jpg>] (Presentation.bbl) [41
 
- <C:/Users/Esteban/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamericonarticle.pdf>] [41
-
-
-] [42
+ <C:/Users/Esteban/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamericonarticle.pdf>] [42
 
 
 ] [43
+
+
+] [44
 
 ]
 pdfTeX warning (ext4): destination with the same identifier (name{tab:esn_values}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.952 \end{frame}
-                 
-<sparcityhiddenlayer.png, id=560, 715.17188pt x 389.95688pt>
+l.1080 \end{frame}
+                  
+<sparcityhiddenlayer.png, id=623, 715.17188pt x 389.95688pt>
 File: sparcityhiddenlayer.png Graphic file (type png)
 <use sparcityhiddenlayer.png>
-Package pdftex.def Info: sparcityhiddenlayer.png  used on input line 952.
+Package pdftex.def Info: sparcityhiddenlayer.png  used on input line 1080.
 (pdftex.def)             Requested size: 227.61563pt x 142.26465pt.
- [44
+ [45
 
- <./sparcityhiddenlayer.png>] [45
+ <./sparcityhiddenlayer.png>] [46
 
-] [46
+] [47
 
 ]
-pdfTeX warning (ext4): destination with the same identifier (name{tab:CNNmae_summary_all_models}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.1051 \end{frame}
-                  
-<BeamCNN_abserror_x_y_z.png, id=594, 1951.29pt x 398.99063pt>
+<BeamCNN_abserror_x_y_z.png, id=657, 1951.29pt x 398.99063pt>
 File: BeamCNN_abserror_x_y_z.png Graphic file (type png)
 <use BeamCNN_abserror_x_y_z.png>
-Package pdftex.def Info: BeamCNN_abserror_x_y_z.png  used on input line 1051.
+Package pdftex.def Info: BeamCNN_abserror_x_y_z.png  used on input line 1179.
 (pdftex.def)             Requested size: 426.78409pt x 113.81091pt.
 
-Overfull \vbox (4.57474pt too high) detected at line 1051
- []
-
-[47
-
- <./BeamCNN_abserror_x_y_z.png>]
-pdfTeX warning (ext4): destination with the same identifier (name{tab:ESNmae_summary_all_models}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.1083 \end{frame}
-                  
-<BeamESN_abserror_x_y_z.png, id=606, 1635.86156pt x 375.65344pt>
-File: BeamESN_abserror_x_y_z.png Graphic file (type png)
-<use BeamESN_abserror_x_y_z.png>
-Package pdftex.def Info: BeamESN_abserror_x_y_z.png  used on input line 1083.
-(pdftex.def)             Requested size: 426.78668pt x 113.8089pt.
-
-Overfull \vbox (4.57272pt too high) detected at line 1083
+Overfull \vbox (4.57474pt too high) detected at line 1179
  []
 
 [48
 
+ <./BeamCNN_abserror_x_y_z.png>]
+<BeamESN_abserror_x_y_z.png, id=669, 1635.86156pt x 375.65344pt>
+File: BeamESN_abserror_x_y_z.png Graphic file (type png)
+<use BeamESN_abserror_x_y_z.png>
+Package pdftex.def Info: BeamESN_abserror_x_y_z.png  used on input line 1211.
+(pdftex.def)             Requested size: 426.78668pt x 113.8089pt.
+
+Overfull \vbox (4.57272pt too high) detected at line 1211
+ []
+
+[49
+
  <./BeamESN_abserror_x_y_z.png>]
-<cross-cor_points.png, id=617, 491.58656pt x 436.63126pt>
+<cross-cor_points.png, id=682, 491.58656pt x 436.63126pt>
 File: cross-cor_points.png Graphic file (type png)
 <use cross-cor_points.png>
-Package pdftex.def Info: cross-cor_points.png  used on input line 1116.
+Package pdftex.def Info: cross-cor_points.png  used on input line 1244.
 (pdftex.def)             Requested size: 170.7152pt x 151.63065pt.
- [49
+ [50
 
  <./cross-cor_points.png>]
 \tf@nav=\write6
@@ -1315,20 +1306,20 @@ LaTeX Font Warning: Size substitutions with differences
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `Presentation.out' has not changed.
-(rerunfilecheck)             Checksum: 4B04547925C63ECE7312B6B232AA2B9B;953.
+(rerunfilecheck)             Checksum: D0433913B298A1CE649A5FF30C1B19A3;1972.
  ) 
 Here is how much of TeX's memory you used:
- 31781 strings out of 467501
- 657565 string characters out of 5407578
- 1058187 words of memory out of 5000000
- 60287 multiletter control sequences out of 15000+600000
- 658510 words of font info for 107 fonts, out of 8000000 for 9000
+ 31826 strings out of 467501
+ 658137 string characters out of 5407578
+ 1058491 words of memory out of 5000000
+ 60321 multiletter control sequences out of 15000+600000
+ 658851 words of font info for 108 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  128i,16n,123p,944b,1148s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecso1000.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx0600.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsi0600.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsi0800.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsi0900.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecso1095.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsi1095.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss0600.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss0700.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsi1000.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsi1440.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss2488.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss0900.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss1440.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1095.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss1095.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss0800.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss1000.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx0800.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1000.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1200.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1440.pk><C:/Users/Esteban/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi10.pfb><C:/Users/Esteban/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Esteban/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/Esteban/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/Esteban/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on Presentation.pdf (49 pages, 7608246 bytes).
+ <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecso1000.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcss1000.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx0600.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsi0600.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsi0800.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsi0900.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecso1095.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsi1095.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss0600.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss0700.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsi1000.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsi1440.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss2488.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss0900.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss1440.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1095.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss1095.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss0800.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss1000.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx0800.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1000.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1200.pk> <C:\Users\Esteban\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1440.pk><C:/Users/Esteban/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/Esteban/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmss10.pfb><C:/Users/Esteban/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi10.pfb><C:/Users/Esteban/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Esteban/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/Esteban/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/Esteban/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb>
+Output written on Presentation.pdf (50 pages, 10057677 bytes).
 PDF statistics:
- 1412 PDF objects out of 1440 (max. 8388607)
- 121 named destinations out of 1000 (max. 500000)
- 252 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1497 PDF objects out of 1728 (max. 8388607)
+ 131 named destinations out of 1000 (max. 500000)
+ 305 words of extra memory for PDF output out of 10000 (max. 10000000)
 
