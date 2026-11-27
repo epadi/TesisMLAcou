@@ -1,15 +1,26 @@
 \babel@toc {spanish}{}\relax 
 \babel@toc {spanish}{}\relax 
 \beamer@sectionintoc {1}{Introducción}{4}{0}{1}
-\beamer@sectionintoc {2}{Problema y propuesta de solución}{8}{0}{2}
-\beamer@sectionintoc {3}{Objetivos}{13}{0}{3}
-\beamer@sectionintoc {4}{Metodología}{16}{0}{4}
-\beamer@sectionintoc {5}{Diseño}{21}{0}{5}
-\beamer@subsectionintoc {5}{1}{Spectrogramas}{22}{0}{5}
-\beamer@subsectionintoc {5}{2}{Arquitectura de los estimadores}{23}{0}{5}
-\beamer@subsectionintoc {5}{3}{\textit {Beamforming}}{25}{0}{5}
-\beamer@sectionintoc {6}{Resultados y análisis}{26}{0}{6}
-\beamer@subsectionintoc {6}{1}{Ubicación de un objeto}{27}{0}{6}
-\beamer@subsectionintoc {6}{2}{Orientación de un objeto}{34}{0}{6}
-\beamer@subsectionintoc {6}{3}{Revisitando la hipótesis}{36}{0}{6}
-\beamer@sectionintoc {7}{Conclusiones y trabajos futuros}{37}{0}{7}
+\beamer@subsectionintoc {1}{1}{Conceptos}{4}{0}{1}
+\beamer@sectionintoc {2}{Problema y propuesta de solución}{7}{0}{2}
+\beamer@subsectionintoc {2}{1}{Estado del arte}{7}{0}{2}
+\beamer@subsectionintoc {2}{2}{Problema}{8}{0}{2}
+\beamer@subsectionintoc {2}{3}{Propuesta de solución}{9}{0}{2}
+\beamer@sectionintoc {3}{Objetivos}{11}{0}{3}
+\beamer@subsectionintoc {3}{1}{Objetivo general}{11}{0}{3}
+\beamer@subsectionintoc {3}{2}{Objetivos específicos}{12}{0}{3}
+\beamer@sectionintoc {4}{Metodología}{13}{0}{4}
+\beamer@subsectionintoc {4}{1}{Conjunto de datos}{13}{0}{4}
+\beamer@subsectionintoc {4}{2}{Procesamiento de los datos}{15}{0}{4}
+\beamer@subsectionintoc {4}{3}{Análisis de los datos}{16}{0}{4}
+\beamer@sectionintoc {5}{Diseño}{17}{0}{5}
+\beamer@subsectionintoc {5}{1}{Espectrogramas}{17}{0}{5}
+\beamer@subsectionintoc {5}{2}{Arquitectura de los estimadores}{18}{0}{5}
+\beamer@subsectionintoc {5}{3}{\textit {Beamforming}}{20}{0}{5}
+\beamer@sectionintoc {6}{Resultados y análisis}{21}{0}{6}
+\beamer@subsectionintoc {6}{1}{Ubicación de un objeto}{21}{0}{6}
+\beamer@subsectionintoc {6}{2}{Orientación de un objeto}{27}{0}{6}
+\beamer@subsectionintoc {6}{3}{Revisitando la hipótesis}{29}{0}{6}
+\beamer@sectionintoc {7}{Conclusiones y trabajos futuros}{30}{0}{7}
+\beamer@subsectionintoc {7}{1}{Conclusiones}{30}{0}{7}
+\beamer@subsectionintoc {7}{2}{Trabajo futuro}{31}{0}{7}

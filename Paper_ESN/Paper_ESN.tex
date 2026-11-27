@@ -1,0 +1,231 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+
+\begin{document}
+
+\title{Acoustic Object Localization in Small Enclosed Spaces: A Multi-Head Echo State Network Compared with a CNN}
+
+\author{
+\IEEEauthorblockN{Esteban Padilla Padilla}
+\IEEEauthorblockA{\textit{Instituto Tecnológico de Costa Rica}\\
+San José, Costa Rica\\
+estebanpadi@estudiantec.cr}
+\and
+\IEEEauthorblockN{Kervin Sánchez Herrera}
+\IEEEauthorblockA{\textit{Instituto Tecnológico de Costa Rica}\\
+San José, Costa Rica\\
+ksanchez@itcr.ac.cr}
+}
+
+\maketitle
+
+\begin{abstract}
+Acoustic sensing offers a complementary means of estimating the location of objects in enclosed environments. This work investigates an Echo State Network (ESN) for estimating the three-dimensional coordinates of a cube inside a small measurement box from acoustic echoes and compares it with a convolutional neural network (CNN). A robotic arm positioned the cube at controlled locations and orientations, and a speaker and four microphones were used to collect 7,020 multichannel samples. The recordings were transformed into sequences of Mel-spectrum features and processed by a fixed recurrent reservoir and a trainable multi-head readout. In five-fold cross-validation, the ESN achieved mean absolute errors of 0.8282 cm, 0.9436 cm, and 1.6902 cm for the X, Y, and Z coordinates, respectively; the corresponding CNN errors were 0.5529 cm, 0.4109 cm, and 0.9036 cm. A preliminary ESN session classifier achieved 98.42\% accuracy. The multi-head readout uses approximately 360,000 trainable parameters, close to 3\% of the parameters of the ResNet-18 reference model. These results demonstrate a trade-off between localization accuracy and trainable parameter count in a controlled, small enclosed space.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Acoustic sensing, echo state network, reservoir computing, object localization, Mel spectrogram.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Robots are expected to navigate multiple and diverse environments. To achieve this, they need situational awareness and the autonomy to make proper decisions. Computer vision aims to enable machines to interpret the world that surrounds them. Although visual analysis allows a machine to build internal models containing vast knowledge of its environment, this does not mean that its perception is complete. Robotic perception gives a machine the ability to understand its surroundings to the degree that it can safely interact with the world \cite{RobotV}.
+
+Traditional computer vision techniques that employ sensing devices such as cameras and LiDAR provide high-fidelity information, but they become unreliable in scenarios with poor lighting or the presence of dust, smoke, and fog \cite{cat1}. Acoustic perception offers an advantage in cost due to the availability of commercial electret or MEMS microphones. Recent developments in machine learning have demonstrated the potential of neural networks to infer spatial and geometrical information about surrounding objects by analyzing acoustic echoes in the audible spectrum \cite{bat1,cat1,echosense}.
+
+The room impulse response (RIR) acts as a transfer function that encodes information about the environment. The acoustic response of a room can be used together with artificial neural networks to learn characteristics of the room echoes and recognize objects within it. In this work, the environment is known, but an object changes its position inside it, and its location must be estimated. The object is located at short ranges, where multipath echoes can overlap.
+
+We investigate an Echo State Network (ESN) that processes sequences of acoustic features to estimate the coordinates of an object inside a small enclosed space. Unlike conventional recurrent neural networks, the recurrent part of an ESN is not trained. A multi-head readout is used to estimate positive and negative coordinate values and their sign. A convolutional neural network (CNN) serves as a reference for the accuracy and parameter count.
+
+\section{Related Work}
+
+For an enclosed space, the RIR provides information about its geometry and materials. Sounds such as music and speech recorded in rooms carry echo information that can be used to recognize the room in which the recording was made. The authors of \cite{RIR05} developed a machine-learning system to identify rooms from reverberant audio samples and achieved 85\% accuracy. In \cite{RIR06}, RIR and speech data were used to classify rooms into three volume categories with 85.8\% accuracy. The dataset in \cite{RIR09} includes RIR samples with people at different positions and supports tasks such as localization, identification, and detection.
+
+The BatVision system estimates spatial layouts from echoes recorded by two microphones \cite{bat1}. CatChatter extends acoustic perception to four microphones and a wider field of prediction \cite{cat1}. For small hollow objects, EchoSense uses a four-microphone array and acoustic features to identify shapes and detect and localize deformations \cite{echosense}. These studies illustrate the potential of acoustic inference; the present work focuses on estimating the coordinates of a movable object in a known, small enclosure.
+
+An ESN is a reservoir-computing architecture in which a recurrent reservoir transforms an input sequence into a high-dimensional state representation. The reservoir weights remain unchanged, while a readout is trained to map reservoir states to the desired output \cite{RC1}. Its temporal memory and nonlinear dynamics make it suitable for sequential acoustic features without training the recurrent part of the network.
+
+\section{Methodology}
+
+\subsection{Experimental Configuration and Dataset}
+
+The experimental container is a cubic box with a side length of 1 m and a volume close to $1\,\mathrm{m}^3$. Three of its six walls are made of porcelain tiles, one wall and the floor are made of solid concrete, and the remaining wall is made of acrylic. The movement mechanism consists of a robotic arm mounted at the center of the floor. The arm has four degrees of freedom and controls the position and orientation of a plastic cube with a side length of 20 cm.
+
+A mono speaker is placed at the center of one wall to generate the acoustic stimulus. On the opposite wall, four capacitive microphones are positioned 15 cm away from each corner to capture the acoustic response. Fig.~\ref{fig:box} shows the conceptual and actual measurement box.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{Measuretogether.png}
+    \caption{Measurement box: (a) conceptual sketch and (b) implementation used for data acquisition.}
+    \label{fig:box}
+\end{figure}
+
+The dataset was collected over 26 recording sessions. In each session, the robotic arm maintained a fixed base angle and positioned the cube at specific coordinates and orientations. For each location, nine different orientations were recorded. After completing these measurements, the arm lowered the cube along the Z axis, and the process was repeated for 30 Z positions. Each session therefore contained 270 location-orientation samples, for a total of 7,020 samples.
+
+The acoustic signal was emitted four times, and the response was captured one microphone at a time. Thus, each sample contains four recordings. A movement of 10 degrees in the base of the arm defined a new recording session, with the sessions producing a cylindrical envelope for the measurement area. The source signal was a 0.3-second segment from an acoustic melody, with spectral content extending to 10 kHz.
+
+The four channels were aligned to compensate for variation in recording start times caused by the operating system scheduler. Alignment exploited the equal distances between the source and each microphone, using the magnitude of the direct sound as a reference. Signal integrity was checked by dividing each recording into a main segment and a reverberation tail. Recordings whose signal power and tail duration fell within predefined limits were considered valid.
+
+\subsection{Mel Spectrogram Sequences}
+
+For the ESN, each audio channel is cropped to 20,000 samples to remove the low-energy tail of the signal. A short-time Fourier transform uses a window length of 1,024 samples and a hop size of 512 samples, yielding 40 frames. A Mel filter bank compresses the data into 128 bands, a resolution adequate for acoustic scene and direction-of-arrival identification \cite{numelbands}. The resulting bands are converted to decibels, producing a sequence of 40 time steps with 128 features per channel. Min-max normalization is applied to the input features to mitigate issues caused by large differences in magnitude. The four channels provide a total of 512 input features per time step.
+
+\subsection{ESN Architecture}
+
+The ESN was first configured as a classifier to evaluate whether it could distinguish the 26 recording sessions. The reservoir contains 1,500 neurons with hyperbolic tangent activation, a spectral radius of 0.99, and a leaky rate of 0.1. For the classifier, the reservoir sparsity was set to 0.1. Its state was captured at 25\%, 50\%, 75\%, and 100\% of the input sequence and supplied to the feedforward readout. A 26-unit softmax output layer was used for session classification.
+
+The classifier served as the basis for the regression network. To improve its learning capacity, the single-layer feedforward network was replaced with a two-layer network. Reservoir sparsity and hidden-layer size were tuned by grid search; values of 0.7 and 20, respectively, were selected for the estimator.
+
+The regression architecture was extended with a multi-head feedforward network. One head predicts positive coordinate values, another predicts negative values, and a third predicts the coordinate sign. The sign-prediction head selects which of the positive or negative heads provides the coordinate estimate. A fourth head estimates the coordinate across its full range and serves as a reference. Following the thesis configuration, if the difference between this reference and the selected estimate exceeds 100 cm, the prediction from the opposite-sign head is selected. Fig.~\ref{fig:multihead} illustrates the architecture.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{Multi-Head_ESN_Estimator.jpg}
+    \caption{Multi-head ESN estimator, consisting of a reservoir and four feedforward heads.}
+    \label{fig:multihead}
+\end{figure}
+
+The sign and full-range heads contain approximately 60,000 trainable parameters each; the positive and negative coordinate heads contain approximately 120,000 each. This results in approximately 360,000 trainable readout parameters, close to 3\% of the ResNet-18 reference model's approximately 11.7 million trainable parameters. This comparison concerns trainable parameters, not total memory or inference cost.
+
+\subsection{CNN Reference Model}
+
+The CNN reference is based on ResNet-18. Unlike the ESN, which processes sequences of Mel-spectrum values, the CNN receives image representations of the four audio channels. A Log-Mel transformation is applied to each signal using a 2,048-sample window, a hop size of 512 samples, and 128 Mel bands. The resulting matrices are transformed into spectrogram images. The input layer was modified to accept the four RGB images, and the regression output layer was replaced with a single output feature using a sigmoid activation function. The CNN was trained using mean squared error and the Adam optimizer for 40 epochs per fold, with a batch size of 16.
+
+\subsection{Training and Evaluation}
+
+Each feedforward head was trained independently with a batch size of 32 and a learning rate of $5 \times 10^{-5}$. The positive and negative coordinate heads were trained only on samples with the corresponding sign, whereas the full-range and sign-prediction heads were trained on all samples. The coordinate heads were trained with the Adam optimizer for 400 epochs. The sign-prediction head was trained for 800 epochs using binary cross-entropy with logits loss. The reported training time was approximately 1.5 hours per fold.
+
+The regression models were trained and evaluated using five-fold cross-validation: four folds were used for training and one for testing in each iteration, corresponding to an 80:20 split. The target values were normalized before training. Min-max normalization scaled each value to $[0,1]$; an additional arcsine transformation was applied to X and Y to account for their nonuniform distribution along the robotic arm's circular trajectory. Predictions were denormalized before calculating the errors.
+
+Mean absolute error (MAE) was used as the primary regression metric \cite{friedmanrecomendation}:
+\begin{equation}
+\operatorname{MAE}=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat{y}_i|,
+\end{equation}
+where $y_i$ and $\hat{y}_i$ are the actual and predicted coordinates. Pearson's correlation coefficient was also used to assess the relationship between the predictions and ground-truth values. The session-classification accuracy reported below is from the preliminary classifier evaluation; it is not presented as a five-fold regression result.
+
+\section{Results}
+
+\subsection{Session Classification}
+
+The ESN was first evaluated as a classifier during architecture selection and hyperparameter tuning. With the classifier configuration described above, the ESN was trained for 150 epochs and achieved 98.42\% accuracy. The confusion matrix in Fig.~\ref{fig:confusion} shows a strong diagonal, indicating close agreement between the true and predicted labels. Most misclassifications occur between neighboring classes. The CNN reference achieved 98.59\% accuracy on the corresponding session-classification task, 0.17 percentage points higher than the ESN.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{clasification_location_esn.jpg}
+    \caption{Confusion matrix for ESN audio-session classification.}
+    \label{fig:confusion}
+\end{figure}
+
+\subsection{Coordinate Estimation}
+
+Fig.~\ref{fig:hist} compares the estimation-error histograms for the CNN and ESN across the five folds. The CNN distributions appear above the horizontal axes and the ESN distributions below them. Both models concentrate most errors near zero, but the ESN distributions are wider. The Z-coordinate errors are more dispersed than those of X and Y, consistent with the higher MAEs and lower proportions within the specified error ranges.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{ButterflyHistogram.jpg}
+    \caption{CNN (upper half) and ESN (lower half) estimation-error histograms for X, Y, and Z across the five folds.}
+    \label{fig:hist}
+\end{figure*}
+
+Table~\ref{tab:mae} reports the ESN MAE for each coordinate and test fold. The ESN achieves a slightly lower mean MAE for X than for Y, while Z has the highest MAE of the three coordinates. Table~\ref{tab:comparison} compares the mean MAE and Pearson correlation coefficient for both models.
+
+\begin{table}[t]
+\centering
+\caption{ESN mean absolute error across folds (cm)}
+\label{tab:mae}
+\begin{tabular}{lccc}
+\toprule
+Fold & X & Y & Z \\
+\midrule
+1 & 0.7231 & 1.0643 & 1.5111 \\
+2 & 0.8729 & 0.8977 & 1.6283 \\
+3 & 0.8955 & 0.8706 & 1.6953 \\
+4 & 0.7974 & 0.8918 & 1.9315 \\
+5 & 0.8521 & 0.9938 & 1.6847 \\
+\midrule
+Mean & 0.8282 & 0.9436 & 1.6902 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Mean MAE and Pearson correlation across five folds}
+\label{tab:comparison}
+\begin{tabular}{lccc}
+\toprule
+Model and metric & X & Y & Z \\
+\midrule
+CNN MAE (cm) & 0.5529 & 0.4109 & 0.9036 \\
+ESN MAE (cm) & 0.8282 & 0.9436 & 1.6902 \\
+CNN Pearson $r$ & 0.9976 & 0.9978 & 0.9985 \\
+ESN Pearson $r$ & 0.9966 & 0.9962 & 0.9923 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ranges} compares the percentages of estimates within selected error ranges, averaged across the five folds. A tolerance of $\pm 2$ cm encompasses 93.15\%, 89.38\%, and 67.94\% of the ESN estimates for X, Y, and Z, compared with 97.83\%, 98.32\%, and 91.98\% for the CNN.
+
+\begin{table}[t]
+\centering
+\caption{Mean percentage of estimates within each error range}
+\label{tab:ranges}
+\begin{tabular}{lccc}
+\toprule
+Model and range (cm) & X (\%) & Y (\%) & Z (\%) \\
+\midrule
+CNN $(-1,1)$ & 87.69 & 92.90 & 64.44 \\
+ESN $(-1,1)$ & 72.76 & 64.45 & 39.74 \\
+CNN $(-2,2)$ & 97.83 & 98.32 & 91.98 \\
+ESN $(-2,2)$ & 93.15 & 89.38 & 67.94 \\
+CNN $(-3,3)$ & 99.05 & 99.52 & 97.97 \\
+ESN $(-3,3)$ & 97.73 & 96.73 & 84.90 \\
+CNN $(-4,4)$ & 99.42 & 99.69 & 99.45 \\
+ESN $(-4,4)$ & 98.63 & 98.78 & 92.55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The CNN achieved lower mean MAEs and a higher proportion of estimates within each listed error range. Both models had mean Pearson coefficients above 0.99 for all three coordinates.
+
+Fig.~\ref{fig:spatial-errors} compares the spatial distribution of absolute X-coordinate estimation errors across the five test folds. Each panel shows the sample locations for one model, with color indicating the magnitude of the X-coordinate error. Most locations have relatively low errors, with some larger errors distributed across the measurement region. This figure shows X-coordinate errors only; the Y and Z comparisons are presented in Figs.~\ref{fig:hist} and \ref{fig:errors}.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{Plot3D_errors.png}
+    \caption{Three-dimensional distribution of absolute X-coordinate estimation errors for the CNN and ESN across the five test folds.}
+    \label{fig:spatial-errors}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{abserror_x_y_z_marcado.png}
+    \caption{Absolute estimation error versus the corresponding coordinate for (a) CNN and (b) ESN across five folds. The panels use different error scales.}
+    \label{fig:errors}
+\end{figure*}
+
+\clearpage
+\section{Discussion}
+
+The ESN classification result indicates that the network can extract acoustic features that distinguish recording sessions. Its regression results show that these features also support coordinate estimation, although the error distributions are wider than those of the CNN reference. The ESN hyperparameters were initially tuned using the X coordinate. Applying the X-optimized hyperparameters to Y and Z may have contributed to their higher MAEs. The Z-coordinate data also have a different spatial distribution, and their ground-truth values do not require the arcsine normalization applied to X and Y.
+
+The coordinate-wise plots in Fig.~\ref{fig:errors} show that the CNN has larger errors near the edges of the measurement space, whereas the ESN has larger errors in a central region. The ESN pattern may be explained by the multi-head architecture: the selection between positive and negative regression heads may be less reliable near the center, where the two ranges meet. If the discrepancy from the full-range prediction remains below the threshold, an incorrect head selection may not be flagged.
+
+The reported results apply to the particular measurement box, cube, acoustic stimulus, and dataset used in this experiment. Cross-validation samples come from the same controlled environment, so these results do not establish generalization to unseen rooms, objects, or recording sessions. The classification experiment addressed recording sessions; it should not be interpreted as a measurement of orientation-classification accuracy.
+
+\section{Conclusion and Future Work}
+
+The ESN architecture can learn a mapping from sequences of acoustic Mel-band features to the three-dimensional coordinates of an object within a small enclosed space. Across five folds, the mean MAE remained below 2 cm for each coordinate. The CNN reference obtained lower errors, while the multi-head ESN provided a parameter-efficient alternative with approximately 3\% as many trainable parameters.
+
+Future work could explore training the positive and negative feedforward networks with overlapping data to reduce errors in the transition region. Other directions include filtering common echoes, analyzing audio from samples with large errors, investigating data augmentation to balance the dataset, and evaluating alternative dataset-splitting methods and unseen environments.
+
+\bibliographystyle{IEEEtran}
+\bibliography{mendeley}
+
+\end{document}

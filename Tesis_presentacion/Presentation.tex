@@ -14,6 +14,7 @@
 \usepackage{colortbl}
 \usepackage{multirow}
 \usepackage{amssymb}
+\usepackage{algpseudocode}
 \usepackage[spanish,es-tabla]{babel}
 \usetikzlibrary{shapes,arrows}
 \selectlanguage{spanish}
@@ -33,6 +34,56 @@
 \setbeamerfont{institute}{size=\fontsize{10}{10}\bfseries}
 \setbeamerfont{date}{size=\fontsize{8}{10}\bfseries}
 \setbeamerfont{section in head/foot}{size=\footnotesize}
+
+\usepackage{changepage}
+
+\newcommand{\activarbarra}{%
+  \setbeamertemplate{section in head/foot}{}%
+  \setbeamertemplate{headline}{%
+    \leavevmode%
+    \hbox{%
+      \usebeamerfont{section in head/foot}%
+      \begin{beamercolorbox}[wd=.35\paperwidth,ht=2.15ex,dp=1.15ex,right]{section in head/foot}%
+        \usebeamerfont{headline}\usebeamerfont{section in head/foot}\usebeamertemplate{section in head/foot}\hspace*{2ex}%
+      \end{beamercolorbox}%
+      \begin{beamercolorbox}[wd=.65\paperwidth,ht=2.15ex,dp=1.15ex,left]{subsection in head/foot}%
+        \usebeamerfont{headline}\usebeamerfont{subsection in head/foot}\hspace*{2ex}\usebeamertemplate{subsection in head/foot}%
+      \end{beamercolorbox}%
+    }%
+    \vskip0pt%
+  }%
+  \csname beamer@calculateheadfoot\endcsname%
+  \setbeamertemplate{background}{%
+    \usebeamercolor{section in head/foot}%
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[fill={section in head/foot.bg}]
+        ([yshift=-0.115\paperheight]current page.north west)
+        arc[start angle=90, end angle=0, radius=0.6cm]
+        -- ([xshift=0.6cm, yshift=\dimexpr0.085\paperheight+0.6cm\relax]current page.south west)
+        arc[start angle=0, end angle=-90, radius=0.6cm]
+        -- ([yshift=0.085\paperheight]current page.south west)
+        -- cycle;
+    \end{tikzpicture}%
+  }%
+  \addtobeamertemplate{frametitle}{%
+    \let\originalinsertframetitle\insertframetitle
+    \def\insertframetitle{\hspace*{0.6cm}\originalinsertframetitle}%
+  }{%
+    \usebeamercolor{section in head/foot}%
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[fill={section in head/foot.bg}]
+        ([yshift=-0.115\paperheight]current page.north west)
+        arc[start angle=90, end angle=0, radius=0.6cm]
+        -- ([xshift=0.6cm, yshift=\dimexpr0.085\paperheight+0.6cm\relax]current page.south west)
+        arc[start angle=0, end angle=-90, radius=0.6cm]
+        -- ([yshift=0.085\paperheight]current page.south west)
+        -- cycle;
+      \node[rotate=90, white, font=\normalsize\bfseries]
+        at ([xshift=0.3cm, yshift=-0.015\paperheight]current page.west)
+        {\insertsectionhead};
+    \end{tikzpicture}%
+  }%
+}
 
 %Formato Portada
 \setbeamertemplate{title page}{%
@@ -107,7 +158,7 @@
         \vspace*{0.6cm}
         \begin{figure}
         \includegraphics[width=5.5cm, height=5.5cm]{verconecolocalizacion.png}
-        \caption{\scriptsize Ilustración que representa la ecolocalización humana mediante la metáfora ``ver con el sonido'' \cite{makin_echolocation}.}
+        \caption{\scriptsize Ilustración de la ecolocalización humana mediante la metáfora ``ver con el sonido'' \cite{makin_echolocation}.}
         \end{figure}
 
     \end{column}
@@ -137,20 +188,26 @@
 
 \section{Introducción}
 
-\begin{frame}{}
-\begin{tikzpicture}[remember picture,overlay]
-    \node at (current page.center) {\Huge Introducción};
-\end{tikzpicture}
-\end{frame}
+% \begin{frame}{}
+% \begin{tikzpicture}[remember picture,overlay]
+%     \node at (current page.center) {\Huge Introducción};
+% \end{tikzpicture}
+% \end{frame}
 %-------------------------------------------------------------------------
 
+\subsection{Conceptos}
+
+
+{
+\activarbarra
 \begin{frame}{Respuesta al impulso de una habitación (\textbf{RIH})}
+\begin{adjustwidth}{0.4cm}{0cm}
 
 
         \begin{itemize}%[<+-|alert@+>]
         %\item Un impulso acústico es un pulso agudo y estrecho cuyo espectro esta compuesto por una distribución uniforme de todas las frecuencias.
         \item La \textbf{RIH} es la función de transferencia del sonido desde la fuente hasta los receptores.
-        \item Es la ``firma'' de la acústica de una habitación. 
+        \item Es la ``firma'' acústica de la geometría de una habitación. 
         \end{itemize}
 
         %\uncover<3->{
@@ -159,8 +216,9 @@
         \caption{\textbf{RIH} y la representación geométrica de una habitación \cite{RIR03}.}
         \end{figure}
 
+\end{adjustwidth}
 \end{frame}
-
+}
 \begin{frame}{\textit{Beamforming}}
     \begin{minipage}{0.45\textwidth}
             
@@ -182,10 +240,10 @@
 
 %\begin{frame}{Red de Estado de Eco (\textit{\textbf{ESN}} por sus siglas en ingles)}
 
-\begin{frame}{Red de estado de eco (\textbf{ESN})}
+\begin{frame}{Red de Estado de Eco (\textbf{ESN})}
 \small
         \begin{itemize}%[<+-|alert@+>]
-        \item La \textbf{ESN} es una red neuronal recurrente del paradigma de computación con reservorios (\textbf{RC}).
+        \item La \textbf{ESN} es una red neuronal recurrente del paradigma de computación con reservorios.
         \item El reservorio es la parte recurrente de la red; transforma secuencias de valores de entrada en estados de un espacio de alta dimensionalidad \footnote{\scriptsize {M. Lukoševičius and H. Jaeger. Reservoir computing approaches to recurrent neural network training. Computer Science Review, 3(3):127–149, 2009.}}.
         \item El reservorio es estático; solo se entrena la salida de la red.
         \item El entrenamiento es sencillo en comparación con el de una red recurrente tradicional.
@@ -212,19 +270,43 @@
 
 
 
-\begin{frame}{}
-\begin{tikzpicture}[remember picture,overlay]
-    \node at (current page.center) {\Huge Problema y propuesta de solución};
-\end{tikzpicture}
-\end{frame}
+% \begin{frame}{}
+% \begin{tikzpicture}[remember picture,overlay]
+%     \node at (current page.center) {\Huge Problema y propuesta de solución};
+% \end{tikzpicture}
+% \end{frame}
 %-------------------------------------------------------------------------
 
-
+\subsection{Estado del arte}
+{
+\activarbarra
 \begin{frame}{Trabajos relacionados}
-   \vspace*{-0.8cm}
+\begin{adjustwidth}{0.4cm}{0cm}
+   \vspace*{-0.3cm}
 \scriptsize
 %\tiny
 \vspace*{-0.2cm}
+
+\begin{table}
+\begin{center}
+\begin{tabular}{|>{\centering\arraybackslash}m{2cm}|c|>{\centering\arraybackslash}m{6cm}|m{1.4cm}|c|}
+    \hline
+    Autores & A\~no& Logro \\ 
+    \hline
+    Brunetto et al. & 2020 & Generación de imágenes de profundidad de baja resolución mediante ecos acústicos \cite{bat1}.\\
+    \hline
+    Rothstein et al. & 2023 & Clasificación de formas de estructuras cerradas desde su interior mediante ecos \cite{echosense}. \\
+    \hline 
+    Wang et al.	& 2024 & Detectar, localizar e identificar humanos dentro de habitaciones mediante sonidos \cite{RIR09}.\\
+    \hline
+    Bitterman et al. & 2024 & Clasificar habitaciones según su tamaño y forma mediante la RIH \cite{RIR06}.\\
+    \hline
+
+\end{tabular}
+\end{center}
+\caption{Trabajos más significativos sobre percepción acústica de objetos y espacios.}
+\label{table:1}
+\end{table}
 
 Características comunes de los trabajos relacionados:
 \vspace*{0.1cm}
@@ -234,8 +316,11 @@ Características comunes de los trabajos relacionados:
 \item Están enfocados en espacios grandes.
 \end{itemize}
 
+\end{adjustwidth}
 \end{frame}
+}
 
+\subsection{Problema}
 \begin{frame}{Problema}
 
 
@@ -274,20 +359,24 @@ Características comunes de los trabajos relacionados:
 \end{frame}
 
 
+\subsection{Propuesta de solución}
 \begin{frame}{Propuesta de solución}
-
+    
     A partir de un conjunto de señales acústicas que contienen la información de la RIH, utilizar aprendizaje de máquina para transformar estas series acústicas en coordenadas de ubicación y ángulos de orientación de un objeto de interés dentro del espacio.\\
-    La propuesta emplea:
+    \vspace{0.2cm}
+    Empleando:
         \begin{itemize}%[<+-|alert@+>]
-        \item \textit{Beamforming} para resolver la superposición de ecos.
-        \item Redes neuronales recurrentes de tipo ESN para procesar directamente las secuencias de características acústicas.
+        \item \textit{Beamforming} para resolver la superposición de ecos en espacios pequeños.
+        \item Redes neuronales recurrentes de tipo ESN eficientes en memoria para procesar directamente las secuencias de características acústicas.
         \end{itemize}
         
 \end{frame}
 
 \begin{frame}{Hipótesis}
 
- ``Una secuencia de procesamiento que emplee \textit{beamforming} y aprendizaje de máquina mediante \textit{\textbf{ESN}} puede utilizar la información geométrica de la \textit{\textbf{RIH}} contenida en un conjunto de señales acústicas para estimar la posición y la orientación de un cubo de 20 cm de lado dentro de un espacio pequeño, cuyas dimensiones sean cercanas a un metro cúbico \footnote{Basado en las limitaciones encontradas por Brunetto et al. en el sistema \textit{Batvision} \cite{bat1}.}. Esto con una resolución de desplazamiento de al menos 5 cm en alguna de sus coordenadas y cambios de orientación mayores a 10 grados, con un error absoluto medio de posición menor a 2 cm y de orientación menor a 6 grados \footnote{Basado en las dimensiones de deformación detectables por Rothstein et al. en su trabajo \textit{Echosense} \cite{echosense}.}.''
+ `` Una secuencia de procesamiento que combina \textit{beamforming} y \textit{ESN} puede determinar, mediante patrones de eco audibles, la posición tridimensional y la orientación de un objeto de 20 cm dentro de una habitación de 1 metro cúbico\footnote{Basado en las limitaciones encontradas por Brunetto et al. en el sistema \textit{Batvision} \cite{bat1}.}, con un error absoluto medio inferior a 2 cm en cada coordenada cartesiana y a 6° en la orientación\footnote{Basado en las dimensiones de deformación detectables por Rothstein et al. en su trabajo \textit{Echosense} \cite{echosense}.}.''
+
+
 
 \end{frame}
 
@@ -298,29 +387,36 @@ Características comunes de los trabajos relacionados:
 \section{Objetivos}
 %-------------------------------------------------------------------------
 
-\begin{frame}{}
-\begin{tikzpicture}[remember picture,overlay]
-    \node at (current page.center) {\Huge Objetivos};
-\end{tikzpicture}
-\end{frame}
+% \begin{frame}{}
+% \begin{tikzpicture}[remember picture,overlay]
+%     \node at (current page.center) {\Huge Objetivos};
+% \end{tikzpicture}
+% \end{frame}
 
+\subsection{Objetivo general}
+{
+\activarbarra
 \begin{frame}{Objetivo general}
+\begin{adjustwidth}{0.4cm}{0cm}
 
 \begin{itemize}
-\item[$\checkmark$] Modelar y evaluar un sistema por etapas que emplee \textit{beamforming} junto con \textit{CNN} y \textit{ESN} para transformar una entrada multicanal de señales acústicas en coordenadas y ángulos que permitan estimar la ubicación de un objeto en un espacio cerrado.
+\item[$\checkmark$] Modelar y evaluar un sistema por etapas que emplee \textit{beamforming} junto con \textit{ESN} para transformar una entrada multicanal de señales acústicas en coordenadas y ángulos que permitan estimar la ubicación de un objeto en un espacio cerrado.
 \end{itemize}
 
+\end{adjustwidth}
 \end{frame}
+}
 
 
+\subsection{Objetivos específicos}
 \begin{frame}{Objetivos específicos}
 
 \begin{itemize}%[<+-|alert@+>]
 \item[$\checkmark$] Recopilar un conjunto de datos de la respuesta acústica de un espacio pequeño y cerrado para múltiples posiciones de un objeto en su interior.
-\item[$\checkmark$] Desarrollar una etapa de aprendizaje basada en redes neuronales convolucionales (\textit{CNN}) que sirva como referencia para estimar las coordenadas y la orientación de un objeto dentro de un espacio cerrado.
-\item[$\checkmark$] Desarrollar una etapa de aprendizaje que use \textit{ESN} para estimar coordenadas y orientación de un objeto dentro de un espacio cerrado.
+\item[$\checkmark$] Desarrollar una etapa de aprendizaje que use \textit{ESN} para estimar la ubicacion y orientacion de un objeto.
+\item[$\checkmark$] Desarrollar una etapa de aprendizaje que use \textit{CNN} que sirva como referencia para estimar la ubicación y orientación del objeto.
 \item[$\checkmark$] Implementar una etapa de \textit{beamforming} que permita dividir el espacio en cuatro regiones de audición.
-\item[$\checkmark$] Evaluar experimentalmente la exactitud de los estimadores. 
+\item[$\checkmark$] Evaluar y comparar la exactitud de los estimadores. 
 
 
 \end{itemize}
@@ -331,22 +427,29 @@ Características comunes de los trabajos relacionados:
 
 \section{Metodología}
 
-\begin{frame}{}
-\begin{tikzpicture}[remember picture,overlay]
-    \node at (current page.center) {\Huge Metodología};
-\end{tikzpicture}
-\end{frame}
+\subsection{Conjunto de datos}
+
+% \begin{frame}{}
+% \begin{tikzpicture}[remember picture,overlay]
+%     \node at (current page.center) {\Huge Metodología};
+% \end{tikzpicture}
+% \end{frame}
 
 
 
+{
+\activarbarra
 \begin{frame}{Caja de medición}
+\begin{adjustwidth}{0.4cm}{0cm}
 
  \begin{figure}
         \includegraphics[width=12cm, height=5.5cm]{Measuretogether.png}
         \caption{Caja de medición: (a) esquema conceptual de la caja para mediciones acústicas y (b) implementación real para la adquisición de datos.}
 \end{figure}
 
+\end{adjustwidth}
 \end{frame}
+}
 
 
 \begin{frame}{Construcción del conjunto de datos}
@@ -357,7 +460,7 @@ Características comunes de los trabajos relacionados:
         \setlength{\itemsep}{0.8em}
         \item El conjunto de datos se recopiló en 26 sesiones, con 30 ubicaciones distintas del cubo en Z y 9 orientaciones.
         \item Una muestra corresponde a una grabación de cuatro canales para una ubicación y orientación específicas del cubo.
-        \item Se obtuvieron 7020 muestras cada una con sus respectivas etiquetas de posición y orientación.
+        \item Se obtuvieron 7020 muestras, cada una con sus respectivas etiquetas de posición y orientación.
         \item En total se hicieron 28080 grabaciones.
         \end{itemize}
     \end{minipage}
@@ -371,6 +474,7 @@ Características comunes de los trabajos relacionados:
     \end{minipage}
 \end{frame}
 
+\subsection{Procesamiento de los datos}
 \begin{frame}{Procesamiento de los datos}
 
 \begin{figure}
@@ -380,28 +484,30 @@ Características comunes de los trabajos relacionados:
 
 \end{frame}
 
-\begin{frame}{Metodología y análisis de los datos}
+\subsection{Análisis de los datos}
+\begin{frame}{Análisis de los datos}
 
 %    \begin{minipage}{0.5\textwidth}
 
         \begin{itemize}%[<+-|alert@+>]
+        \setlength{\itemsep}{0.5em}
         \item Se emplea validación cruzada con cinco particiones (80:20). 
-        \item Se evalúan dos métricas:
+        \item Se evalúan dos métricas para regresión:
         
         \begin{itemize}
             \small
             \item Error absoluto medio (MAE).
-            \item Coeficiente de correlación de Pearson (PCC).
+            \item Coeficiente de correlación de Pearson.
         \end{itemize}
-        \item Análisis cualitativo y cuantitativo de las métricas.
-        \item Comparación formal de los estimadores.
+        \item Análisis cualitativo y cuantitativo de los errores.
+        \item Se lleva a cabo la comparación formal de los estimadores:
        
             \begin{itemize}
-                 \small
-                \item Se utiliza un modelo bayesiano de Plackett-Luce \cite{calvo2018bayesian} debido a la validación cruzada.
-                \item Inferencia bayesiana: distribución \textit{a priori} $\rightarrow$ observaciones $\rightarrow$ distribución \textit{a posteriori}.
+                \small
+                \item Se utiliza un modelo bayesiano de Plackett-Luce \cite{calvo2018bayesian}.
+                \item Se realiza inferencia bayesiana: distribución anterior $\rightarrow$ observaciones $\rightarrow$ distribución posterior.
                 %\item Se aplica un factor de penalización según Nadeau y Bengio debido a la validación cruzada \cite{nadeau2003inference}.
-                \item La distribución posterior se muestrea mediante Monte Carlo por cadenas de Markov (MCMC) para obtener la probabilidad de que cada modelo sea el mejor.
+                \item La distribución posterior se muestrea mediante Monte Carlo para obtener la probabilidad de cada modelo de ser el mejor.
             \end{itemize}
    
         \end{itemize}
@@ -410,31 +516,35 @@ Características comunes de los trabajos relacionados:
 
 \section{Diseño}
 
-\begin{frame}{}
-\begin{tikzpicture}[remember picture,overlay]
-    \node at (current page.center) {\Huge Diseño};
-\end{tikzpicture}
-\end{frame}
+% \begin{frame}{}
+% \begin{tikzpicture}[remember picture,overlay]
+%     \node at (current page.center) {\Huge Diseño};
+% \end{tikzpicture}
+% \end{frame}
 
 
-\subsection{Spectrogramas}
+\subsection{Espectrogramas}
 
+{
+\activarbarra
 \begin{frame}{Transformación del audio}
+\begin{adjustwidth}{0.4cm}{0cm}
 
 \begin{columns}[T,onlytextwidth]
     \begin{column}{0.60\textwidth}
         \vspace*{-0.3cm}
         \scriptsize
         \begin{itemize}
-            \item Tres pasos para trasformacion: 
+            \item Tres pasos para la transformación:
             \begin{itemize}
                 \scriptsize
                 \item Conversión a espectrogramas Mel.
                 \item Compresión logarítmica.
-                \item Normalizacion min-max.
+                \item Normalización min-máx.
             \end{itemize}
-            \item CNN la matriz resultante se trasforma en imágenes.
-            \item ESN procesa directmente la matriz como una sequencia de columnas.
+            \item La ESN procesa directamente la matriz como una secuencia de columnas.
+            \item Para la CNN, la matriz resultante se transforma en imágenes.
+
         \end{itemize}
 
          \begin{figure}
@@ -448,14 +558,15 @@ Características comunes de los trabajos relacionados:
 
         \begin{figure}
             \centering
-            \includegraphics[width=4cm,height=6.8cm]{TransAudio2Spec.jpg}
-            \caption{\scriptsize Procedimiento de transformación de audio a spectrogramas log-Mel.}
+            \includegraphics[width=4cm,height=6.5cm]{TransAudio2Spec.jpg}
+            \caption{\scriptsize Procedimiento de transformación de audio a espectrogramas log-Mel.}
         \end{figure}
     \end{column}
 \end{columns}
 
-
+\end{adjustwidth}
 \end{frame}
+}
 
 
 
@@ -474,9 +585,9 @@ Características comunes de los trabajos relacionados:
         \begin{itemize}%[<+-|alert@+>]
             \item Arquitectura ResNet-18: balance entre desempeño y complejidad.
             \item Pequeño: 11 millones de parámetros.
-            \item Se cambió la entrada para aceptar un tensor de 16 canales.
-            \item se emplea una única salida de regresión logística.
-            \item Se normalizó las etiquetas con normalización min-máx y arcoseno.
+            \item Se cambia la entrada para aceptar un tensor de 12 canales.
+            \item Se emplea una única salida de regresión logística.
+            \item Se normalizaron las etiquetas con normalización min-máx y arcoseno.
   
         \end{itemize}
   
@@ -503,9 +614,8 @@ Características comunes de los trabajos relacionados:
     \begin{column}{0.50\textwidth}
         \scriptsize
         \begin{itemize}
-            \item Entrada de audio convertida a secuencias de 128 bandas Mel por 40 tramas.
-            \item \textit{Grid search} para la optimización de hiperparámetros.
             \item Divide y conquista: ESN de múltiples cabezas para mejorar la exactitud de las estimaciones.
+            \item Se emplea \textit{grid search} para la optimización de hiperparámetros. 
             \item Cuatro cabezas:
             
             \begin{itemize}
@@ -513,7 +623,7 @@ Características comunes de los trabajos relacionados:
                 \item Cabeza 1: estima coordenadas positivas.
                 \item Cabeza 2: estima coordenadas negativas.
                 \item Cabeza 3: determina el signo.
-                \item Cabeza 4: estima rango completo, con menor precisión.
+                \item Cabeza 4: estima rango completo, con menor exactitud.
             \end{itemize}
             \item Se emplea lógica de selección de salida.
             \item Total de 360 mil parámetros, aproximadamente el 3\% de los parámetros de la CNN.
@@ -523,32 +633,14 @@ Características comunes de los trabajos relacionados:
     \end{column}
     \begin{column}{0.50\textwidth}
              \vspace*{-1.3cm}
-                \begin{table}
-            \centering
-            \scriptsize
-            \setlength{\tabcolsep}{3pt}
-            \renewcommand{\arraystretch}{0.85}
-            \caption{Hiperparámetros de la red ESN}
-            \label{tab:esn_values}
-            \begin{tabular}{lr}
-                \hline
-                \textbf{Parameter} & \textbf{Value} \\
-                \hline
-                Reservoir Size   & 1500 \\
-                Spectral Radius  & 0.99 \\
-                Sparsity         & 0.7  \\
-                Leaky Rate       & 0.1  \\
-                Intermediate Captures & 4 \\
-                Intermediate layer size & 20 \\
-                \hline
-            \end{tabular}
-        \end{table}
+
             \vspace*{-0.6cm}
         \begin{figure}
             \centering
-            \includegraphics[width=8cm,height=4cm]{Multi-Head_ESN_Estimator.jpg}
+            \includegraphics[width=8cm,height=7cm]{ArquitecturaESN.png}
             \caption{\scriptsize Arquitectura ESN de múltiples cabezas.}
         \end{figure}
+
     \end{column}
 \end{columns}
 
@@ -568,7 +660,7 @@ Características comunes de los trabajos relacionados:
         \vspace*{1cm}
         \begin{itemize}
             \item Análisis geométrico de la trayectoria del sonido desde el altavoz hasta los micrófonos.
-            \item Se calculó la diferencia de distancia \(\delta t\) de recorrido del sonido entre los micrófonos.
+            \item Se calculó la diferencia de distancia \(\Delta d\) de recorrido del sonido entre los micrófonos.
             \item Con una velocidad del sonido de 343 m/s, se despeja el tiempo de llegada \(\Delta t\)=1.34 ms.
             \item Se realiza beamforming de retraso y sumatoria.
  
@@ -580,7 +672,7 @@ Características comunes de los trabajos relacionados:
         \begin{figure}
             \vspace*{-0.5cm}
             \centering
-            \includegraphics[width=6cm,height=6cm,keepaspectratio]{Beamforming.jpg}
+            \includegraphics[width=5cm,height=5cm,keepaspectratio]{Beamforming.jpg}
             \caption{\scriptsize Disposición geométrica de la caja de medición que ilustra la trayectoria acústica desde el altavoz ubicado en E hasta los micrófonos situados en G y H.}
         \end{figure}
     \end{column}
@@ -591,14 +683,17 @@ Características comunes de los trabajos relacionados:
 
 \section{Resultados y análisis}
 
-\begin{frame}{}
-\begin{tikzpicture}[remember picture,overlay]
-    \node at (current page.center) {\Huge Resultados y análisis};
-\end{tikzpicture}
-\end{frame}
+% \begin{frame}{}
+% \begin{tikzpicture}[remember picture,overlay]
+%     \node at (current page.center) {\Huge Resultados y análisis};
+% \end{tikzpicture}
+% \end{frame}
 
 \subsection{Ubicación de un objeto}
+{
+\activarbarra
 \begin{frame}{Clasificar muestras por ubicación}
+\begin{adjustwidth}{0.4cm}{0cm}
 
 \begin{columns}[T,onlytextwidth]
     \begin{column}{0.50\textwidth}
@@ -606,8 +701,8 @@ Características comunes de los trabajos relacionados:
         \begin{itemize}
         \setlength{\itemsep}{0.8em}
         \item El problema se formula como una tarea de clasificación.
-        \item Se busca identificar a cual de las diferentes sesiones (26 en total) pertenecen las muestras.
-        \item Se utiliza la red neuronal convolucional CNN y ESN para realizar la clasificación.
+        \item Se busca identificar a cuál de las diferentes sesiones (26 en total) pertenecen las muestras.
+        \item Se utilizan las redes CNN y ESN para realizar la clasificación.
         \item Ambas redes logran exactitudes superiores a 98.5\%.
     
         \end{itemize}
@@ -627,7 +722,9 @@ Características comunes de los trabajos relacionados:
 
     \end{column}
 \end{columns}
+\end{adjustwidth}
 \end{frame}
+}
 
 %################   CNN    #####################
 
@@ -637,7 +734,7 @@ Características comunes de los trabajos relacionados:
         \footnotesize
         \item El problema se formula como una tarea de regresión.
         \item Se busca estimar las coordenadas X, Y y Z de las muestras.
-        \item Se utiliza la red neuronal convolucional CNN y ESN para realizar la estimación.
+        \item Se utilizan las redes CNN y ESN para realizar la estimación.
         \item Se calculan los errores de estimación.
     
         \end{itemize}
@@ -681,7 +778,7 @@ Características comunes de los trabajos relacionados:
 
         \small
         \centering
-        \vspace*{-0.4cm}
+        \vspace*{1.5cm}
 
         \begin{table}[htbp]
 \centering
@@ -700,13 +797,13 @@ Características comunes de los trabajos relacionados:
 \end{table}
 
 \scriptsize
-\begin{itemize}
-    \item La CNN tiene valores de MAE más bajos que la ESN.
-    \item Las estimaciones de X y Y presentan valores de MAE similares
-    \item La estimación de Z presenta los valores de MAE más altos.
-    \item Todos los valores de MAE son inferiores a 2 cm.
-    \item Coeficientes de correlación de Pearson altos cercanos a 1 para ambos modelos.
-\end{itemize}
+%\begin{itemize}
+%\item La CNN tiene valores de MAE más bajos que la ESN.
+%\item Cada modelo presenta estimaciones de X y Y con valores de MAE similares.
+%\item La estimación de Z presenta los valores de MAE más altos.
+%\item Todos los valores de MAE son inferiores a 2 cm.
+%\item Coeficientes de correlación de Pearson altos para ambos modelos.
+%\end{itemize}
    
 
 
@@ -728,10 +825,10 @@ Características comunes de los trabajos relacionados:
         \scriptsize
         \begin{itemize}
             \setlength{\itemsep}{1em}
-            \item 97\% CNN y 93\% ESN estimaciones dentro del rango $\pm$ 2 cm.
+            \item El 97\% de las estimaciones de la CNN y el 93\% de las de la ESN están dentro del rango $\pm$ 2 cm.
             \item Error uniformemente distribuido en las tres coordenadas.
             \item No se identifican zonas problemáticas.
-            \item Comportamiento similar para la estimacion de las coordenadas Y y Z.
+            \item Comportamiento similar para la estimación de las coordenadas Y y Z.
         \end{itemize}
     \end{column}
     \begin{column}{0.65\textwidth}
@@ -744,7 +841,7 @@ Características comunes de los trabajos relacionados:
         \begin{figure}
             \centering
             \includegraphics[width=10cm,height=5.5cm]{Plot3D_errors.png}
-            \caption{\scriptsize Gráficos ubicacion de las muestras con sus respectivos errores de estimación para X en escala de colores.}
+            \caption{\scriptsize Gráficos de ubicación de las muestras con sus respectivos errores de estimación para X en escala de colores.}
                 \end{figure}
 
 
@@ -763,15 +860,7 @@ Características comunes de los trabajos relacionados:
 
 
 
-\begin{frame}{Distribución del error por coordenada: X, Y y Z}
-      \vspace{-0.4cm}
-        \begin{figure}
-            \centering
-            \includegraphics[width=14cm,height=13cm,keepaspectratio]{abserror_x_y_z_marcado.png}
-            \caption{\scriptsize Gráficos por coordenada de los errores de estimación con a) CNN y b) ESN para las cinco particiones.}
-        \end{figure}
 
-\end{frame}
 
 
 
@@ -781,7 +870,7 @@ Características comunes de los trabajos relacionados:
 
     \begin{table}[htbp]
 \centering
-\caption{\scriptsize Error absoluto medio en las coordenadas X, Y y Z para CNN y ESN con y sin \textit{beamforming} (media $\pm$ desviación estándar)}
+\caption{\scriptsize Error Absoluto Medio (MAE) en las coordenadas X, Y y Z para CNN y ESN con y sin \textit{beamforming} (media $\pm$ desviación estándar)}
 \label{tab:beamforming_mae_summary}
 {\tiny
 \setlength{\tabcolsep}{4pt}
@@ -844,6 +933,7 @@ De la tabla se observa:
         \vspace*{1.5cm}
 \scriptsize
         \begin{itemize}
+            \setlength{\itemsep}{0.8em}
             \item Para las tres coordenadas, el modelo de CNN con \textit{beamforming} tiene una ventaja probabilística.
             \item La ventaja del modelo CNN con \textit{beamforming} es más marcada en la coordenada X.
             \item La ESN con y sin \textit{beamforming} tiene probabilidades bajas de ser el mejor modelo.
@@ -863,14 +953,14 @@ De la tabla se observa:
 
 \begin{columns}[T,onlytextwidth]
     \begin{column}{0.50\textwidth}
-        \small
+        \footnotesize
         \begin{itemize}
          
         \item El problema se formula como una tarea de clasificación.
-        \item Se busca identificar a cual de las diferentes orientaciones (9 en total) pertenecen las muestras.
+        \item Se busca identificar a cuál de las diferentes orientaciones (9 en total) pertenecen las muestras.
         \item No se logran exactitudes superiores a 29.06\%.
-        \item hay tres clases dominantes correspondientes a 10°, 40° y 60°.
-        \item Se investigo el efecto de la ubicacion (por regiones) en la clasificacion de la orientacion: no mejoró la exactitud en ningun caso.
+        \item Hay tres clases dominantes correspondientes a 10°, 40° y 60°.
+        \item Se investigó el efecto de la ubicación (por regiones) en la clasificación de la orientación: no mejoró la exactitud en ningún caso.
     
         \end{itemize}
      
@@ -897,44 +987,45 @@ De la tabla se observa:
 
 
 
-\begin{frame}{Análisis de similitud}
+\begin{frame}{Estimar la orientacion}
 
+\vspace*{-1cm}
 \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.40\textwidth}
+    \begin{column}{0.50\textwidth}
 
             
         \centering
         \vspace*{0.0cm}
-        \footnotesize
-        \begin{itemize}
-            \item Correlación cruzada como indicador de similitud entre señales acústicas.
-            \item Traslación: El gráfico muestra una tendencia general a la baja en similitud a medida que aumenta la distancia.
-            \item Rotación: El gráficos muestran que la similitud se mantiene relativamente constante ante cambios de orientación.
-            \item Cambio en las señales son mas sensibles a traslación que a rotación.
-        \end{itemize}   
 
-
-
+        \begin{figure}
+            \centering
+            \includegraphics[width=6cm,height=4cm]{CNN_histogramaOri.png}
+            \caption{\scriptsize Histograma de los errores de estimacion con respecto a la orientacion para CNN.}
+        \end{figure}
 
 
     \end{column}
-    \begin{column}{0.60\textwidth}
+    \begin{column}{0.50\textwidth}
 
-                \small
         \centering
-        \vspace*{-1cm}
+        \vspace*{0.0cm}
 
    
         \begin{figure}
             \centering
-            \includegraphics[width=9cm,height=5.5cm]{analisis_de_correlacion.jpg}
-            \caption{\scriptsize Resultados de correlación cruzada para el análisis de similitud de la señal acústica ante cambios de distancia y orientación.}
+            \includegraphics[width=6cm,height=4cm]{ESN_histogramaOri.png}
+            \caption{\scriptsize Histograma de los errores de estimacion con respecto a la orientacion para CNN.}
         \end{figure}
 
 
     \end{column}
 \end{columns}
-
+\footnotesize
+\begin{itemize}
+\item Se relizo un analisis de similitu medianted correlacion cruzada de las señales acústicas.
+\item se evaluó dos operaciones: traslación y rotación.
+\item se obtuvo que los cambios en las señales son más marcados a la traslación que a la rotación.
+\end{itemize}
 \end{frame}
 
 \subsection{Revisitando la hipótesis}
@@ -943,13 +1034,13 @@ De la tabla se observa:
 \small
  \textcolor{blue}{La hipótesis se cumple parcialmente:}
         \begin{itemize}
-            \item \textit{Beamforming} afecta de manera negativa el desempeno del ESN.
+            \item \textit{Beamforming} afecta de manera negativa el desempeño de la ESN.
             \item No se pudo inferir con las redes cambios de siquiera 10 grados en la orientación del cubo.
-            \item Se logro estimar la posición del cubo en las tres coordenadas con un error absoluto medio menor a 2 cm.
+            \item Se logró estimar la posición del cubo en las tres coordenadas con un error absoluto medio menor a 2 cm.
         \end{itemize}
 \vspace*{0.5cm}
- ``\underline{Una secuencia de procesamiento que emplee \textit{beamforming}} y aprendizaje de máquina mediante \textit{\textbf{ESN}} puede utilizar la información geométrica de la \textit{\textbf{RIH}} contenida en un conjunto de señales acústicas para estimar la posición y la orientación de un cubo de 20 cm de lado dentro de un espacio pequeño, cuyas dimensiones sean cercanas a un metro cúbico. Esto con una resolución de desplazamiento de al menos 5 cm en alguna de sus coordenadas y \underline{cambios de orientación mayores a 10 grados}, con un error absoluto medio de posición menor a 2 cm y de \underline{orientación menor a 6 grados}.''\\
-        \vspace*{0.5cm}
+ ``Una secuencia de procesamiento que combina \textit{beamforming} y \textit{ESN} puede determinar, mediante patrones de eco audibles, la posición tridimensional y la orientación de un objeto de 20 cm dentro de una habitación de 1 m³, con un error absoluto medio inferior a 2 cm en cada coordenada cartesiana y a 6° en la orientación.''\\
+\vspace*{0.5cm}
 
 
 \end{frame}
@@ -959,20 +1050,23 @@ De la tabla se observa:
 \section{Conclusiones y trabajos futuros}
 
 
-\begin{frame}{}
-\begin{tikzpicture}[remember picture,overlay]
-    \node at (current page.center) {\Huge Conclusiones y trabajos futuros};
-\end{tikzpicture}
-\end{frame}
+% \begin{frame}{}
+% \begin{tikzpicture}[remember picture,overlay]
+%     \node at (current page.center) {\Huge Conclusiones y trabajos futuros};
+% \end{tikzpicture}
+% \end{frame}
 
-
+\subsection{Conclusiones}
+{
+\activarbarra
 \begin{frame}{Conclusiones}
+\begin{adjustwidth}{0.4cm}{0cm}
 \footnotesize
 \begin{itemize}
 	\setlength{\itemsep}{0.5em}
 	
-	\item Las arquitecturas CNN y ESN pueden aprender a partir de representaciones acústicas la función que relaciona las características del audio con las coordenadas de la ubicación de un objeto dentro de un espacio pequeño.
-	\item La orientación del cubo no se puede determinar con precisión mediante las representaciones acústicas y las arquitecturas utilizadas en este trabajo.
+	\item Las arquitecturas CNN y ESN pueden aprender la función que relaciona representaciones acústicas con las coordenadas espaciales tridimensionales de un objeto dentro de un espacio pequeño y cerrado.
+	\item La orientación del cubo no se puede determinar con exactitud mediante las representaciones acústicas y las arquitecturas utilizadas en este trabajo.
 	\item El modelo CNN presentó sus mayores errores en los extremos del espacio de medición para las coordenadas X, Y y Z, mientras que la ESN presentó errores de gran magnitud en la región central.	
 	\item El modelo ESN es una alternativa competitiva con un MAE inferior a 2 cm y mayor eficiencia en memoria, al utilizar solamente el 3\% de los parámetros entrenables del modelo CNN.
 	\item El \textit{beamforming} mejoró el rendimiento de la CNN y afectó negativamente a la ESN.
@@ -982,11 +1076,13 @@ De la tabla se observa:
 	
 \end{itemize}
 
+\end{adjustwidth}
 \end{frame}
+}
 
 
 
-
+\subsection{Trabajo futuro}
 
 
 \begin{frame}{Recomendaciones y trabajo futuro}
@@ -1007,7 +1103,7 @@ De la tabla se observa:
 \end{frame}
 
 
-
+\section{}
 
 
 
@@ -1079,74 +1175,6 @@ De la tabla se observa:
 
 \end{frame}
 
-
-\begin{frame}{Metodología y análisis de los datos}
-
-%    \begin{minipage}{0.5\textwidth}
-%        \begin{itemize}%[<+-|alert@+>]
-%        \item Se emplea validación cruzada de cinco particiones para el entrenamiento y evaluación de los modelos.
-%        \item Se evalúan dos métricas:
-%        \begin{itemize}
-%            \item Error Absoluto Medio (MAE).
-%            \item El Coeficiente de Correlación de Pearson (PCC).
-%        \end{itemize}
-%        \item Análisis cualitativo y cuantitativo de las métricas.
-%        \end{itemize}
-%        \item Comparación formal de los estimadores.
-%            \begin{itemize}
-%                \item Se utiliza un modelo Bayesiano de Plackett-Luce \cite{calvo2018bayesian} debido a la validación cruzada.
-%                \item Inferencia Bayesiana: distribucion \textit{priori} -> observaciones -> distribucion \textit{posteriori}.
-%                \item Se aplica un factor de penalización según Nadeau y Bengio debido a la validación cruzada \cite{nadeau2003inference}: $\alpha = \left(1 + K\rho\right)^{-1}$, con $\rho = t_{\text{prueba}}/t_{\text{entrenamiento}}$.
-%                \item La distribución posterior se muestrea mediante un algoritmo de Monte Carlo por cadenas de Markov (MCMC) para obtener las probabilidades de los modelos de ser el mejor.
-%            \end{itemize}
-%   
-%        \end{itemize}
-
-\end{frame}
-
-
-\begin{frame}{Trabajos relacionados}
-   \vspace*{-0.8cm}
-\scriptsize
-%\tiny
-\begin{table}
-\begin{center}
-\begin{tabular}{|>{\centering\arraybackslash}m{2cm}|c|>{\centering\arraybackslash}m{6cm}|m{1.4cm}|c|}
-    \hline
-    Autores & A\~no& Logro \\ 
-    \hline
-    Brunetto et al. & 2020 & Creación de imágenes de profundidad de baja resolución mediante ecos acústicos \cite{bat1}.\\
-    \hline
-    Rothstein et al. & 2023 & Identificación de formas de estructuras cerradas desde su interior mediante ecos \cite{echosense}. \\
-    \hline 
-    Wang et al.	& 2024 & Detectar, localizar e identificar humanos dentro de habitaciones mediante sonidos \cite{RIR09}.\\
-    \hline
-    Bitterman et al. & 2024 & Clasificar habitaciones según su tamaño y forma mediante la RIH \cite{RIR06}.\\
-    \hline
-
-\end{tabular}
-\end{center}
-\caption{Trabajos más significativos sobre percepción acústica de objetos y espacios.}
-\label{table:1}
-\end{table}
-
-   \vspace*{-0.2cm}
-
-Características comunes de los trabajos relacionados:
-\vspace*{0.1cm}
-\begin{itemize}
-\item La mayoría de los trabajos se enfocan en la identificación o clasificación de objetos o espacios.
-\item Emplean técnicas de aprendizaje automático, principalmente redes neuronales convolucionales.
-\item Están enfocados en espacios grandes.
-\end{itemize}
-
-
-
-\end{frame}
-
-
-
-
 \begin{frame}{\textit{Beamforming} CNN}
 
 
@@ -1181,7 +1209,6 @@ Beam CNN & \cellcolor{yellow}0.4789 $\pm$ 0.0478 & 0.4616 $\pm$ 0.0383 & \cellco
 
 
 \begin{frame}{\textit{Beamforming} ESN}
-
 
     \begin{table}[htbp]
 \centering
@@ -1237,6 +1264,58 @@ Beam ESN & 1.0799 $\pm$ 0.0880 & 1.2454 $\pm$ 0.2177 & 1.8341 $\pm$ 0.3149 \\
     \item Región 2: exactitud 21.48\%.
     \item Región 3: exactitud 20.00\%.
  \end{itemize}
+
+    \end{column}
+\end{columns}
+
+\end{frame}
+
+\begin{frame}{Distribución del error por coordenada: X, Y y Z}
+      \vspace{-0.4cm}
+        \begin{figure}
+            \centering
+            \includegraphics[width=14cm,height=13cm,keepaspectratio]{abserror_x_y_z_marcado.png}
+            \caption{\scriptsize Gráficos por coordenada de los errores de estimación con a) CNN y b) ESN para las cinco particiones.}
+        \end{figure}
+
+\end{frame}
+
+
+
+\begin{frame}{Análisis de similitud}
+
+\begin{columns}[T,onlytextwidth]
+    \begin{column}{0.40\textwidth}
+
+            
+        \centering
+        \vspace*{0.0cm}
+        \footnotesize
+        \begin{itemize}
+            \item Correlación cruzada como indicador de similitud entre señales acústicas.
+            \item Traslación: tendencia general a la baja en similitud a medida que aumenta la distancia.
+            \item Rotación: la similitud se mantiene relativamente constante ante cambios de orientación.
+            \item Los cambios en las señales son más sensibles a la traslación que a la rotación.
+        \end{itemize}   
+
+
+
+
+
+    \end{column}
+    \begin{column}{0.60\textwidth}
+
+                \small
+        \centering
+        \vspace*{-1cm}
+
+   
+        \begin{figure}
+            \centering
+            \includegraphics[width=9cm,height=5.5cm]{analisis_de_correlacion.jpg}
+            \caption{\scriptsize Resultados de correlación cruzada para el análisis de similitud de la señal acústica ante cambios de distancia y orientación.}
+        \end{figure}
+
 
     \end{column}
 \end{columns}

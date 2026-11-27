@@ -1,7 +1,6 @@
-\beamer@slide {tab:esn_values}{24}
-\beamer@slide {tab:pearson_summary}{29}
-\beamer@slide {tab:beamforming_mae_summary}{32}
-\beamer@slide {tab:esn_values}{45}
-\beamer@slide {table:1}{47}
-\beamer@slide {tab:CNNmae_summary_all_models}{48}
-\beamer@slide {tab:ESNmae_summary_all_models}{49}
+\beamer@slide {table:1}{7}
+\beamer@slide {tab:pearson_summary}{23}
+\beamer@slide {tab:beamforming_mae_summary}{25}
+\beamer@slide {tab:esn_values}{37}
+\beamer@slide {tab:CNNmae_summary_all_models}{38}
+\beamer@slide {tab:ESNmae_summary_all_models}{39}
